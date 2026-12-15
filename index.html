@@ -311,11 +311,37 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
 .meter .cta{justify-content:center;margin-top:0}
 .mg .meter .btn.p{background:var(--mint);color:var(--pet2)}
 .mg .meter .btn.g{border-color:color-mix(in srgb,var(--mint) 45%,transparent);color:var(--od1)}
+.sum{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sum[hidden],.see[hidden]{display:none}
+.sum button{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--mint) 28%,transparent);background:color-mix(in srgb,var(--mint) 9%,transparent);color:var(--od1);border-radius:999px;padding:7px 12px;font:600 14px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.sum button:hover{background:color-mix(in srgb,var(--mint) 18%,transparent)}
+.sum i{width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.sum .p i{background:#e0a43a}.sum .g i{background:transparent;box-shadow:inset 0 0 0 2px var(--od3)}
+.see{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--mint);color:var(--pet2);font:600 15.5px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 30px -16px color-mix(in srgb,var(--mint) 90%,transparent);transition:transform .15s}
+.see:hover{transform:translateY(-1px)}
+.see svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.rhead{padding:22px 24px;border-radius:22px;background:var(--tint);border:1px solid var(--line);scroll-margin-top:90px}
+.rhead h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.01em}
+.seg3{display:flex;gap:4px;height:14px;margin-top:16px}
+.seg3 i{display:block;border-radius:999px;transform-origin:0 50%;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.seg3 .m{background:var(--accs)}.seg3 .p{background:#d4952b;animation-delay:.15s}.seg3 .g{background:color-mix(in srgb,var(--mut) 40%,transparent);animation-delay:.3s}
+@keyframes grow{from{transform:scaleX(0)}}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accs)}
+.lg .p::before{background:#d4952b}.lg .g::before{background:color-mix(in srgb,var(--mut) 40%,transparent)}
+.grp{scroll-margin-top:90px}
+.rcta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px 24px;border-radius:22px;background:var(--pet);color:var(--od1)}
+.rcta p{margin:0;flex:1;min-width:200px;font-weight:600;font-size:17px;color:#fff}
+.rcta .btn.p{background:var(--mint);color:var(--pet2)}
+.rcta .btn.g{border-color:color-mix(in srgb,var(--mint) 45%,transparent);color:var(--od1)}
+@media(prefers-reduced-motion:reduce){.see svg,.seg3 i{animation:none}}
 .res{display:grid;gap:26px;margin-top:30px}
 .res[hidden]{display:none}
 .grp h3{display:flex;align-items:center;gap:10px;font-size:19px}
 .grp h3 i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--accs)}
-.grp.p h3 i{background:#b7791f}.grp.g h3 i{background:var(--mut)}
+.grp.p h3 i{background:#d4952b}.grp.g h3 i{background:var(--mut)}
 .grp h3 small{font-size:14px;font-weight:500;color:var(--mut)}
 .ev{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
 .grp.p .ev,.grp.g .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -353,7 +379,8 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
       <div class="meter">
         <div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="mgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:#ffffff"/></linearGradient></defs><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" cx="110" cy="110" r="96"/></svg><div class="val"><b id="m-n">0%</b><span id="m-l">venter på opslag</span></div></div>
         <p id="m-msg">Resultatet vises her.</p>
-        <div class="cta" id="m-cta" hidden><a class="btn p" href="#kontakt">Lad os tage en snak</a><a class="btn g dl" href="Stine_Noergaard_Andersen_CV.pdf" download data-fra="match">Download CV</a></div>
+        <div class="sum" id="m-sum" hidden></div>
+        <button class="see" id="m-see" type="button" hidden><span>Se, hvor jeg matcher og mangler</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></button>
       </div>
     </div>
     <div class="res" id="m-res" hidden></div>
@@ -416,8 +443,9 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
   const EX = L('Vi søger en HR-konsulent til rekruttering og onboarding. Du skal skrive jobopslag, koordinere ansættelsesforløb og udvikle vores introduktionsprogram for nye medarbejdere. Du har en relevant akademisk uddannelse, er struktureret og god til at samarbejde på tværs af organisationen. Erfaring med dataanalyse og evaluering er en fordel, og du har kendskab til GDPR. Har du erfaring med lønadministration og et HR-system som SAP, er det et plus. Du har kørekort B. (Eksempel)',
     'We are looking for an HR consultant for recruitment and onboarding. You will write job ads, coordinate hiring processes and develop our induction programme for new employees. You hold a relevant academic degree, are structured and good at collaborating across the organisation. Experience with data analysis and evaluation is an advantage, and you know GDPR. Experience with payroll and an HR system such as SAP is a plus. You hold a driving licence. (Example)');
   const sec = document.getElementById('match'), txt = document.getElementById('m-txt'), res = document.getElementById('m-res'), go = document.getElementById('m-go');
-  const fg = sec.querySelector('.fg'), nEl = document.getElementById('m-n'), lEl = document.getElementById('m-l'), msg = document.getElementById('m-msg'), cta = document.getElementById('m-cta'), stat = document.getElementById('m-stat');
+  const fg = sec.querySelector('.fg'), nEl = document.getElementById('m-n'), lEl = document.getElementById('m-l'), msg = document.getElementById('m-msg'), sum = document.getElementById('m-sum'), see = document.getElementById('m-see'), stat = document.getElementById('m-stat');
   const tr = (a, b) => { try { if (window.umami) umami.track(a, b); } catch (e) {} };
+  let shown = false;
   const grow = () => { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 320) + 'px'; };
   txt.addEventListener('input', grow);
   const countTo = (to) => { const from = parseInt(nEl.textContent) || 0, t0 = performance.now(), d = 900; const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); nEl.textContent = Math.round(from + (to - from) * e) + '%'; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
@@ -435,7 +463,7 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
     const found = C.map(c => { const words = [...new Set((t.match(c.rx) || []).map(w => w.trim().replace(/-+$/, '')))]; return words.length ? { c, words } : null; }).filter(Boolean);
     res.innerHTML = '';
     if (!found.length) {
-      res.hidden = true; fg.style.strokeDashoffset = 603; countTo(0); cta.hidden = true; sec.classList.remove('done');
+      res.hidden = true; fg.style.strokeDashoffset = 603; countTo(0); sum.hidden = true; see.hidden = true; sec.classList.remove('done');
       msg.textContent = L('Jeg fandt ingen kendte kompetencer i teksten. Prøv med hele opslaget.', 'I found no known skills in the text. Try the full job ad.'); return;
     }
     const groups = { m: [], p: [], g: [] }; found.forEach(f => groups[f.c.s].push(f));
@@ -443,10 +471,19 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
     fg.style.strokeDashoffset = 603 * (1 - score); countTo(pct); lEl.textContent = L('match med opslaget', 'match with the ad');
     msg.textContent = L(`Jeres opslag efterspørger ${total} ting. Jeg har erfaring med ${groups.m.length}` + (groups.p.length ? `, delvist med ${groups.p.length}` : '') + (groups.g.length ? `, og ${groups.g.length} har jeg ikke endnu.` : '.'),
       `Your ad asks for ${total} things. I have experience with ${groups.m.length}` + (groups.p.length ? `, partly with ${groups.p.length}` : '') + (groups.g.length ? `, and ${groups.g.length} I do not have yet.` : '.'));
-    const meta = { m: [L('Det har jeg erfaring med', 'Where I have experience'), '✓'], p: [L('Delvist', 'Partly'), '½'], g: [L('Ikke i mit CV endnu', 'Not in my CV yet'), '○'] };
+    const meta = { m: [L('Her matcher jeg', 'Where I match'), '✓'], p: [L('Delvist', 'Partly'), '½'], g: [L('Her mangler jeg erfaring', 'Where I lack experience'), '○'] };
+    const nm = groups.m.length, np = groups.p.length, ng = groups.g.length;
+    const lab = { m: `${nm} match`, p: L(`${np} delvist`, `${np} partly`), g: L(`${ng} mangler`, `${ng} missing`) };
+    const head = document.createElement('div'); head.className = 'rhead'; head.id = 'm-head';
+    head.innerHTML = '<h3></h3><div class="seg3" aria-hidden="true"></div><div class="lg"></div>';
+    head.querySelector('h3').textContent = L('Sådan matcher jeg jeres opslag', 'How I match your job ad');
+    ['m', 'p', 'g'].forEach(k => { const n = groups[k].length; if (!n) return; const i = document.createElement('i'); i.className = k; i.style.flex = n; head.querySelector('.seg3').appendChild(i); const sp = document.createElement('span'); sp.className = k; sp.textContent = lab[k]; head.querySelector('.lg').appendChild(sp); });
+    res.appendChild(head);
+    sum.innerHTML = '';
+    ['m', 'p', 'g'].forEach(k => { if (!groups[k].length) return; const b = document.createElement('button'); b.type = 'button'; b.className = k; b.innerHTML = '<i aria-hidden="true"></i><span></span>'; b.lastChild.textContent = lab[k]; b.addEventListener('click', () => { res.hidden = false; document.getElementById('grp-' + k).scrollIntoView({ behavior: 'smooth' }); }); sum.appendChild(b); });
     ['m', 'p', 'g'].forEach(s => {
       if (!groups[s].length) return;
-      const g = document.createElement('div'); g.className = 'grp ' + s;
+      const g = document.createElement('div'); g.className = 'grp ' + s; g.id = 'grp-' + s;
       g.innerHTML = '<h3><i aria-hidden="true"></i><span></span><small></small></h3><ul class="ev"></ul>';
       g.querySelector('i').textContent = meta[s][1]; g.querySelector('span').textContent = meta[s][0]; g.querySelector('small').textContent = '(' + groups[s].length + ')';
       const ul = g.querySelector('ul'); groups[s].forEach((f, i) => ul.appendChild(card(f.c, f.words, i)));
@@ -455,7 +492,13 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
     const n = document.createElement('p'); n.className = 'note';
     n.textContent = L('Matchet bygger på nøgleord i opslaget og kan overse noget. Spørg mig endelig direkte.', 'The match is based on keywords in the ad and may miss things. Feel free to ask me directly.');
     res.appendChild(n);
-    res.hidden = false; cta.hidden = false; sec.classList.add('done');
+    const rc = document.createElement('div'); rc.className = 'rcta';
+    rc.innerHTML = '<p></p><a class="btn p" href="#kontakt"></a><a class="btn g dl" download data-fra="match"></a>';
+    rc.querySelector('p').textContent = L('Lyder det som et match?', 'Sounds like a match?');
+    rc.querySelector('.btn.p').textContent = L('Lad os tage en snak', 'Let\u2019s talk');
+    const dlA = rc.querySelector('.dl'); dlA.href = (EN ? '../' : '') + 'Stine_Noergaard_Andersen_CV.pdf'; dlA.textContent = L('Download CV', 'Download CV (Danish)');
+    res.appendChild(rc);
+    res.hidden = false; sum.hidden = false; see.hidden = false; see.firstChild.textContent = L('Se, hvor jeg matcher og mangler', 'See where I match and fall short'); sec.classList.add('done'); shown = true;
     tr('Matchede jobopslag', { match: pct + '%', fundet: total, kilde: source });
   };
   /* Link: hent opslaget via en læsetjeneste, med reserve */
@@ -494,12 +537,26 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
   const rst = document.getElementById('m-reset');
   const syncReset = () => { rst.hidden = !txt.value.trim() && res.hidden; };
   rst.addEventListener('click', () => {
-    txt.value = ''; grow(); res.innerHTML = ''; res.hidden = true; cta.hidden = true; sec.classList.remove('done');
+    txt.value = ''; grow(); res.innerHTML = ''; res.hidden = true; sum.hidden = true; see.hidden = true; shown = false; sec.classList.remove('done');
     fg.style.strokeDashoffset = 603; countTo(0); lEl.textContent = L('venter på opslag', 'waiting for a job ad');
     msg.textContent = L('Resultatet vises her.', 'Your result will appear here.'); stat.textContent = ''; syncReset(); txt.focus();
   });
   txt.addEventListener('input', syncReset);
   new MutationObserver(syncReset).observe(res, { attributes: true, attributeFilter: ['hidden'] });
+  see.addEventListener('click', () => { res.hidden = false; see.firstChild.textContent = L('Se, hvor jeg matcher og mangler', 'See where I match and fall short'); document.getElementById('m-head').scrollIntoView({ behavior: 'smooth' }); });
+  /* Resultatet klapper sammen, når man scroller videre forbi afsnittet */
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking || !shown || res.hidden) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (sec.getBoundingClientRect().bottom > -40) return;
+      const ref = sec.nextElementSibling, before = ref ? ref.getBoundingClientRect().top : 0;
+      res.hidden = true; see.firstChild.textContent = L('Vis resultatet igen', 'Show the result again');
+      const after = ref ? ref.getBoundingClientRect().top : 0;
+      if (after !== before) window.scrollBy({ top: after - before, behavior: 'instant' });
+    });
+  }, { passive: true });
   go.addEventListener('click', () => run());
   txt.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
   txt.addEventListener('paste', () => setTimeout(() => { if (isUrl(txt.value)) run(); else if (txt.value.trim().length > 200) run(); }, 60));
