@@ -207,6 +207,8 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
 .tag.o{right:2%;bottom:-1%;background:var(--pet2);color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 40%,transparent)}
 .tag.x{left:56%;top:56%;transform:translate(-50%,-50%);background:var(--mint);color:var(--pet2)}
 .dot{position:absolute;border-radius:50%;background:var(--mint)}
+.tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;vertical-align:1px;background:var(--accs)}
+.tag.x::before{background:var(--pet2)}.tag.o::before{background:var(--mint)}
 /* Animation: Det rette match */
 .match{--d:0}
 .match .ph{transform:translate(calc(var(--d)*-1%),calc(var(--d)*-1%));transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
@@ -232,8 +234,8 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
     <div>
       <p class="kick">HR · Recruitment · Onboarding</p>
       <h1>Stine Nørgaard Andersen</h1>
-      <p class="lede">Sociologist with an eye for people, recruitment and organisational development.</p>
-      <p class="txt">I am interested in how recruitment, onboarding and working life connect, and in creating the conditions that help new employees succeed in the organisation.</p>
+      <p class="lede">I help new colleagues get off to a good start, from the job ad to the first 90 days.</p>
+      <p class="txt">Sociologist with HRM and organisational sociology at the core, and experience with recruitment and onboarding from AskCody and the Danish Red Cross.</p>
       <div class="cta">
         <a class="btn p" href="#kontakt">Contact me</a>
         <a class="btn g dl" href="../Stine_Noergaard_Andersen_CV.pdf" download data-fra="hero"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download CV (Danish)</a>
@@ -245,14 +247,14 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
         <li><b>Recruitment</b><span>Danish Red Cross</span></li>
       </ul>
     </div>
-    <figure class="match" aria-label="Portrait and motif: people and organisation meet">
+    <figure class="match" aria-label="Portrait with key facts">
       <div class="org"></div>
       <div class="ph"><img src="../photo.jpg" alt="Portrait of Stine Nørgaard Andersen" width="497" height="497"></div>
       <span class="dot" style="width:12px;height:12px;right:12%;top:8%"></span>
       <span class="dot" style="width:7px;height:7px;right:4%;top:22%;opacity:.6"></span>
-      <span class="tag m">People</span>
-      <span class="tag x">The right match</span>
-      <span class="tag o">Organisation</span>
+      <span class="tag m">2 HR internships</span>
+      <span class="tag x">New onboarding programme at AskCody</span>
+      <span class="tag o">Thesis on trust and community</span>
     </figure>
     <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.match').classList.add('pre')</script>
   </div>
@@ -282,6 +284,10 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
 .lnk{border:0;background:none;padding:6px 2px;color:var(--acc);font:600 14.5px/1 "DM Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mg .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:var(--accs);color:#fff;font:600 15.5px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:transform .15s,filter .15s}
 .mg .go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.box .acts{display:flex;align-items:center;gap:8px}
+.mg .rst{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 15px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
+.mg .rst:hover{color:var(--ink);border-color:var(--mut)}
+.mg .rst[hidden]{display:none}
 .mg .go[disabled]{opacity:.7;cursor:progress}
 .mg .go .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;display:none}
 .mg .go[disabled] .spin{display:block}.mg .go[disabled] svg{display:none}
@@ -338,7 +344,7 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
           <textarea id="m-txt" rows="3" placeholder="Paste a link to the job ad or the text from it" aria-label="Link or text from the job ad"></textarea>
           <div class="bar">
             <span class="hint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>No job ad to hand?</span><button class="lnk" id="m-ex" type="button">Try an example</button></span>
-            <button class="go" id="m-go" type="button"><i class="spin" aria-hidden="true"></i>Find match<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+            <span class="acts"><button class="rst" id="m-reset" type="button" hidden>Reset</button><button class="go" id="m-go" type="button"><i class="spin" aria-hidden="true"></i>Find match<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></span>
           </div>
         </div>
         <p class="mstat" id="m-stat" aria-live="polite"></p>
@@ -485,6 +491,15 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
       analyse(text, 'link');
     } else { stat.textContent = ''; analyse(v, source || L('tekst', 'text')); }
   };
+  const rst = document.getElementById('m-reset');
+  const syncReset = () => { rst.hidden = !txt.value.trim() && res.hidden; };
+  rst.addEventListener('click', () => {
+    txt.value = ''; grow(); res.innerHTML = ''; res.hidden = true; cta.hidden = true; sec.classList.remove('done');
+    fg.style.strokeDashoffset = 603; countTo(0); lEl.textContent = L('venter på opslag', 'waiting for a job ad');
+    msg.textContent = L('Resultatet vises her.', 'Your result will appear here.'); stat.textContent = ''; syncReset(); txt.focus();
+  });
+  txt.addEventListener('input', syncReset);
+  new MutationObserver(syncReset).observe(res, { attributes: true, attributeFilter: ['hidden'] });
   go.addEventListener('click', () => run());
   txt.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
   txt.addEventListener('paste', () => setTimeout(() => { if (isUrl(txt.value)) run(); else if (txt.value.trim().length > 200) run(); }, 60));
@@ -547,15 +562,24 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 .ct ul li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .ct q{display:block;margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--tint);font-style:italic;quotes:none}
 .ct q small{display:block;margin-top:6px;font-style:normal;font-size:13.5px;color:var(--mut)}
+.cs{margin:16px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.cs>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cs dt{font-size:13.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--acc);padding-top:2px}
+.cs dd{margin:0}
+.cs dd ul{display:grid;gap:6px;margin:0}
+.cs dd li{padding-left:20px;position:relative}
+.cs dd li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.cs .r{margin-top:12px;padding:14px 16px;border:0;border-radius:14px;background:var(--tint);box-shadow:inset 3px 0 0 var(--accs)}
+.cnote{margin-top:12px;font-size:14px;color:var(--mut)}
 .rows{margin-top:16px;border-top:1px solid var(--line)}
 .rows div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
 .rows b{color:var(--acc);font-weight:600}
-@media(max-width:860px){.case,.case.rev{grid-template-columns:minmax(0,1fr)}.case.rev .cvis{order:0}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:860px){.case,.case.rev{grid-template-columns:minmax(0,1fr)}.case.rev .cvis{order:0}.rows div,.cs>div{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 <section class="cases band" id="cases">
   <div class="wrap">
     <h2>Two examples from practice</h2>
-    <p class="sub">What I actually did in my two HR internships.</p>
+    <p class="sub">Challenge, my role and result in my two HR internships.</p>
 
     <div class="case">
       <div class="cvis"><div class="flow" aria-label="Five elements of the new onboarding programme">
@@ -569,12 +593,12 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
       <div class="ct">
         <span class="meta">HR and employer branding internship · 2024</span>
         <h3>Onboarding at AskCody</h3>
-        <p>I reviewed and improved the company’s existing onboarding process with a focus on follow-up, well-being and a sense of belonging. The goal was for new employees to learn their tasks and find their place in the team.</p>
-        <ul>
-          <li>The introduction was tailored to each employee’s tasks and department.</li>
-          <li>Culture and the social community got a bigger role in the programme.</li>
-          <li>Follow-up conversations and regular points of contact support the first period.</li>
-        </ul>
+        <dl class="cs">
+          <div><dt>Challenge</dt><dd>New employees had to learn their tasks and find their place in the team. The existing onboarding needed stronger follow-up, well-being and sense of belonging.</dd></div>
+          <div><dt>My role</dt><dd>HR and employer branding intern. I reviewed the existing process and improved it.</dd></div>
+          <div><dt>The improvements</dt><dd><ul><li>Introductions tailored to each person’s tasks and department</li><li>More room for culture and community, with social activities as a fixed part</li><li>Follow-up conversations and regular points of contact in the first period</li></ul></dd></div>
+          <div class="r"><dt>Result</dt><dd>A more structured onboarding programme with five fixed elements covering both tasks and community.</dd></div>
+        </dl>
       </div>
     </div>
 
@@ -583,15 +607,13 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
       <div class="ct">
         <span class="meta">Internship in coordination, recruitment and planning · 2026</span>
         <h3>Recruitment and coordination at the Danish Red Cross</h3>
-        <p>An internship with many parallel tasks and an insight into how much commitment, structure and collaboration it takes to make everything fit together.</p>
-        <div class="rows">
-          <div><b>Ads</b><span>Job ads to recruit volunteers</span></div>
-          <div><b>Volunteers</b><span>Recruitment and induction material for the vigil service (Vågetjenesten)</span></div>
-          <div><b>Event</b><span>Planning the Red Cross 150th anniversary</span></div>
-          <div><b>Coordination</b><span>Supplier contact, price negotiation and participant administration</span></div>
-          <div><b>Grant applications</b><span>Contributions to grant applications and development of facilities</span></div>
-          <div><b>Courses</b><span>Mental health first aid, first aid and the laws of war</span></div>
-        </div>
+        <dl class="cs">
+          <div><dt>Challenge</dt><dd>Many tasks at once: recruiting and inducting volunteers and planning the organisation’s 150th anniversary.</dd></div>
+          <div><dt>My role</dt><dd>Intern in coordination, recruitment and planning, February to March 2026.</dd></div>
+          <div><dt>The tasks</dt><dd><ul><li>Job ads to recruit volunteers</li><li>Recruitment and induction material for the vigil service (Vågetjenesten)</li><li>Supplier contact, price negotiation and participant administration for the anniversary</li><li>Contributions to grant applications and development of facilities</li></ul></dd></div>
+          <div class="r"><dt>Result</dt><dd>Finished material for recruiting and inducting volunteers in the vigil service, and a full overview of suppliers, prices and participants for the anniversary.</dd></div>
+        </dl>
+        <p class="cnote">Courses during the internship: mental health first aid, first aid and the laws of war.</p>
       </div>
     </div>
   </div>
