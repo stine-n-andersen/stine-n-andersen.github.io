@@ -607,7 +607,7 @@ footer{background:var(--pet2);color:#8fb0ac;font-size:14px;text-align:center;pad
     </ul>
   </div>
 </section>
-<footer>© 2026 Stine Nørgaard Andersen</footer>
+<footer>© 2026 Stine Nørgaard Andersen · Siden bruger cookiefri, anonym besøgsstatistik</footer>
 
 <script>
 {
@@ -633,6 +633,46 @@ footer{background:var(--pet2);color:#8fb0ac;font-size:14px;text-align:center;pad
       setTimeout(() => { b.textContent = label; }, 2200);
     });
   }
+}
+</script>
+<script>
+/* Egne besøg: åbn siden én gang med ?mig, så tæller denne browser ikke med */
+if (/[?&]mig(&|=|$)/.test(location.search)) { try { localStorage.setItem('umami.disabled', '1'); } catch (e) {} }
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0e322977-7fc3-427f-8ce1-a156d68031d2" data-domains="stine-n-andersen.github.io"></script>
+<script>
+{
+  const t = (n, d) => { try { if (window.umami) umami.track(n, d); } catch (e) {} };
+  /* Tid på siden: kun tid, hvor fanen er synlig, tæller */
+  let since = document.visibilityState === 'visible' ? Date.now() : 0, acc = 0;
+  const secs = () => Math.round((acc + (since ? Date.now() - since : 0)) / 1000);
+  const marks = [15, 30, 60, 120, 300, 600]; let mi = 0;
+  const timer = setInterval(() => {
+    while (mi < marks.length && secs() >= marks[mi]) t('Tid på siden', { sekunder: marks[mi++] });
+    if (mi >= marks.length) clearInterval(timer);
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (since) { acc += Date.now() - since; since = 0; }
+      t('Forlod siden', { sekunder: secs() });
+    } else since = Date.now();
+  });
+  /* Hvilke afsnit bliver læst (afsnittet krydser midten af skærmen) */
+  const names = { om: 'Om mig', tilgang: 'Tilgang', cases: 'Cases', erfaring: 'Erfaring', kompetencer: 'Kompetencer', uddannelse: 'Uddannelse', projekter: 'Projekter', kontakt: 'Kontakt', 'a-rejse': 'Arbejdsform: fra behov til start', 'a-principper': 'Arbejdsform: principper', 'a-onboarding': 'Arbejdsform: onboarding', 'a-opfoelgning': 'Arbejdsform: opfølgning' };
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const id = e.target.id;
+    if (e.isIntersecting && id && !seen.has(id)) { seen.add(id); t('Så afsnit', { afsnit: names[id] || id }); }
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+  /* Fanen "Sådan arbejder jeg" og klik på kontakt */
+  const work = () => { if (location.hash === '#arbejdsform') t('Åbnede Sådan arbejder jeg'); };
+  window.addEventListener('hashchange', work);
+  window.addEventListener('load', work);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"], a[href*="linkedin.com"], .copy');
+    if (a) t('Kontaktklik', { type: a.classList.contains('copy') ? 'kopierede' : a.href.startsWith('mailto:') ? 'e-mail' : 'LinkedIn' });
+  });
 }
 </script>
 </body>
