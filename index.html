@@ -259,36 +259,53 @@ nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:
 </header>
 
 <style>
-.mg .panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:28px;background:var(--tint)}
-.mg .kick2{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:14px}
-.drop{position:relative;margin-top:20px}
-.drop textarea{width:100%;min-height:150px;resize:vertical;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 15.5px/1.55 "DM Sans",system-ui,sans-serif;transition:border-color .2s,box-shadow .2s}
-.drop textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
-.drop .dropmsg{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;border:2px dashed var(--acc);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--acc);font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
-.drop.drag .dropmsg{opacity:1}
-.mrow2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
-.btn.o{border-color:var(--acc);color:var(--acc);cursor:pointer}
-.btn.d{background:var(--pet);color:#fff;cursor:pointer}
-button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
-.lnk{border:0;background:none;padding:8px 4px;color:var(--acc);font:600 15px/1 "DM Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.priv{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}
-.priv svg{flex:none}
-.mstat{margin-top:10px;font-size:14.5px;color:var(--acc);font-weight:600;min-height:1.4em}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.mg .panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(26px,4vw,54px);border-radius:30px;color:var(--od1);background:radial-gradient(120% 130% at 92% 0%,var(--pet3) 0%,var(--pet) 52%,var(--pet2) 100%);box-shadow:0 44px 90px -56px color-mix(in srgb,var(--pet2) 90%,transparent)}
+.mg .panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 62%,color-mix(in srgb,var(--mint) 85%,transparent) 78%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:mgspin 7s linear infinite}
+.mg .panel::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--mint) 22%,transparent) 1px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(70% 80% at 88% 12%,#000,transparent 70%);mask-image:radial-gradient(70% 80% at 88% 12%,#000,transparent 70%)}
+@keyframes mgspin{to{--ang:360deg}}
+.mg .kick2{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,transparent);border:1px solid color-mix(in srgb,var(--mint) 30%,transparent);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.mg .kick2 i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 25%,transparent);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--mint) 0%,transparent)}}
+.mg h2{color:#fff}
+.mg .sub{color:var(--od2)}
+.how{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;font-size:14.5px;font-weight:600;color:var(--od2)}
+.how li{display:flex;align-items:center;gap:9px}
+.how b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--pet2);font-size:13px}
+.how li:not(:last-child)::after{content:"";width:22px;height:1.5px;margin-left:5px;background:color-mix(in srgb,var(--mint) 40%,transparent)}
+.box{margin-top:22px;border-radius:20px;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--mint) 25%,transparent);box-shadow:0 24px 50px -30px rgba(0,0,0,.7);transition:box-shadow .25s}
+.box:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 35%,transparent),0 24px 50px -30px rgba(0,0,0,.7)}
+.box textarea{display:block;width:100%;box-sizing:border-box;min-height:104px;max-height:320px;resize:none;border:0;outline:0;background:transparent;color:var(--ink);padding:16px 18px 8px;font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
+.box textarea::placeholder{color:var(--mut)}
+.box .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-top:1px solid var(--line)}
+.box .hint{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}
+.lnk{border:0;background:none;padding:6px 2px;color:var(--acc);font:600 14.5px/1 "DM Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mg .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:var(--accs);color:#fff;font:600 15.5px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:transform .15s,filter .15s}
+.mg .go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.mg .go[disabled]{opacity:.7;cursor:progress}
+.mg .go .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;display:none}
+.mg .go[disabled] .spin{display:block}.mg .go[disabled] svg{display:none}
+@keyframes spin{to{rotate:360deg}}
+.mstat{margin-top:12px;font-size:14.5px;color:var(--mint);font-weight:600;min-height:1.4em}
+.priv{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--od4)}
+.priv svg{flex:none;margin-top:2px}
 .meter{display:grid;justify-items:center;text-align:center;gap:14px}
-.ring{position:relative;width:min(210px,58vw);aspect-ratio:1}
+.ring{position:relative;width:min(220px,58vw);aspect-ratio:1}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:13}
-.ring .bg{stroke:var(--line)}
-.ring .fg{stroke:url(#mgGrad);stroke-linecap:round;stroke-dasharray:603;stroke-dashoffset:603;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:rgba(255,255,255,.1)}
+.ring .fg{stroke:url(#mgGrad);stroke-linecap:round;stroke-dasharray:603;stroke-dashoffset:603;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
 .ring .val{position:absolute;inset:0;display:grid;place-content:center}
-.ring .val b{font-size:clamp(36px,4vw,48px);line-height:1;font-weight:700}
-.ring .val span{font-size:14px;color:var(--mut);margin-top:6px}
+.ring .val b{font-size:clamp(38px,4vw,50px);line-height:1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.ring .val span{font-size:13.5px;color:var(--od3);margin-top:6px}
 .mg.done .ring{animation:bump .6s cubic-bezier(.3,1.5,.5,1)}
 @keyframes bump{40%{transform:scale(1.05)}}
-.meter p{max-width:30ch;color:var(--mut)}
-.mg.done .meter p{color:var(--ink);font-weight:600}
+.meter p{max-width:28ch;color:var(--od2)}
+.mg.done .meter p{color:#fff;font-weight:600}
 .meter .cta{justify-content:center;margin-top:0}
-.res{display:grid;gap:26px;margin-top:28px}
+.mg .meter .btn.p{background:var(--mint);color:var(--pet2)}
+.mg .meter .btn.g{border-color:color-mix(in srgb,var(--mint) 45%,transparent);color:var(--od1)}
+.res{display:grid;gap:26px;margin-top:30px}
 .res[hidden]{display:none}
 .grp h3{display:flex;align-items:center;gap:10px;font-size:19px}
 .grp h3 i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--accs)}
@@ -306,32 +323,31 @@ button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
 .ev a:hover{text-decoration:underline}
 .note{font-size:14px;color:var(--mut)}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-@media(max-width:900px){.mg .panel{grid-template-columns:minmax(0,1fr)}.ev,.grp.p .ev,.grp.g .ev{grid-template-columns:minmax(0,1fr)}.ring{width:150px}.ring .val b{font-size:32px}}
-@media(prefers-reduced-motion:reduce){.ev li,.mg.done .ring{animation:none}.ring .fg{transition:none}}
+@media(max-width:900px){.mg .panel{grid-template-columns:minmax(0,1fr)}.ev,.grp.p .ev,.grp.g .ev{grid-template-columns:minmax(0,1fr)}.ring{width:160px}.ring .val b{font-size:34px}.box .hint span{display:none}}
+@media(prefers-reduced-motion:reduce){.ev li,.mg.done .ring,.mg .panel::before,.mg .kick2 i{animation:none}.ring .fg{transition:none}}
 </style>
 <section class="mg band" id="match">
   <div class="wrap">
     <div class="panel">
       <div>
-        <span class="kick2">Prøv selv på 30 sekunder</span>
+        <span class="kick2"><i aria-hidden="true"></i>Til jer, der rekrutterer · 30 sekunder</span>
         <h2>Match mig med jeres jobopslag</h2>
-        <p class="sub">Indsæt eller upload opslaget. Siden finder de kompetencer, I efterspørger, og viser ærligt, hvor jeg har erfaring, og hvor jeg ikke har.</p>
-        <div class="drop" id="m-drop">
-          <textarea id="m-txt" placeholder="Indsæt teksten fra jobopslaget her" aria-label="Jobopslag"></textarea>
-          <div class="dropmsg" aria-hidden="true">Slip filen her</div>
-        </div>
-        <div class="mrow2">
-          <button class="btn d" id="m-go" type="button">Find match</button>
-          <label class="btn o"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>Upload fil<input id="m-file" type="file" accept=".txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label>
-          <button class="lnk" id="m-ex" type="button">Prøv med et eksempel</button>
+        <p class="sub">Siden finder de kompetencer, I efterspørger, og viser ærligt, hvor jeg har erfaring, og hvor jeg ikke har.</p>
+        <ol class="how"><li><b>1</b>Indsæt link eller tekst</li><li><b>2</b>Find match</li><li><b>3</b>Se, hvor jeg matcher</li></ol>
+        <div class="box">
+          <textarea id="m-txt" rows="3" placeholder="Indsæt et link til jobopslaget eller teksten fra det" aria-label="Link eller tekst fra jobopslaget"></textarea>
+          <div class="bar">
+            <span class="hint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Intet opslag ved hånden?</span><button class="lnk" id="m-ex" type="button">Prøv et eksempel</button></span>
+            <button class="go" id="m-go" type="button"><i class="spin" aria-hidden="true"></i>Find match<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+          </div>
         </div>
         <p class="mstat" id="m-stat" aria-live="polite"></p>
-        <p class="priv"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Opslaget læses kun i din browser og bliver hverken gemt eller sendt.</p>
+        <p class="priv"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Indsat tekst læses kun i din browser. Et link hentes via en offentlig læsetjeneste. Intet gemmes.</p>
       </div>
       <div class="meter">
-        <div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="mgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accs)"/><stop offset="1" style="stop-color:var(--mint)"/></linearGradient></defs><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" cx="110" cy="110" r="96"/></svg><div class="val"><b id="m-n">0%</b><span id="m-l">match</span></div></div>
+        <div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="mgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:#ffffff"/></linearGradient></defs><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" cx="110" cy="110" r="96"/></svg><div class="val"><b id="m-n">0%</b><span id="m-l">venter på opslag</span></div></div>
         <p id="m-msg">Resultatet vises her.</p>
-        <div class="cta" id="m-cta" hidden><a class="btn d" href="#kontakt">Lad os tage en snak</a><a class="btn o dl" href="Stine_Noergaard_Andersen_CV.pdf" download data-fra="match">Download CV</a></div>
+        <div class="cta" id="m-cta" hidden><a class="btn p" href="#kontakt">Lad os tage en snak</a><a class="btn g dl" href="Stine_Noergaard_Andersen_CV.pdf" download data-fra="match">Download CV</a></div>
       </div>
     </div>
     <div class="res" id="m-res" hidden></div>
@@ -341,7 +357,6 @@ button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
 {
   const EN = (document.documentElement.lang || '').startsWith('en');
   const L = (da, en) => EN ? en : da;
-  /* Kompetencer: status m = erfaring, p = delvist, g = ikke endnu. Nøgleord på dansk og engelsk. */
   const C = [
     { s: 'm', h: '#cases', l: ['Rekruttering', 'Recruitment'], k: ['rekrutter', 'jobopslag', 'stillingsopslag', 'ansættelsesforløb', 'ansættelsesproces', 'ansættelsessamtal', 'kandidaten', 'kandidater', 'kandidatfelt', 'kandidatoplevelse', 'udvælg', 'screening', 'recruit', 'hiring', 'candidate', 'job ad', 'job posting', 'talent acquisition', 'vacanc'],
       e: ['Skrev jobopslag og employer branding-indhold hos AskCody og stillingsopslag til frivillige i Dansk Røde Kors.', 'Wrote job ads and employer branding content at AskCody and recruitment ads for volunteers at the Danish Red Cross.'] },
@@ -359,7 +374,7 @@ button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
       e: ['Opdaterede medarbejderhåndbogen og bidrog til GDPR- og compliancearbejdet hos AskCody.', 'Updated the employee handbook and contributed to GDPR and compliance work at AskCody.'] },
     { s: 'm', h: '#cases', l: ['Koordinering og overblik', 'Coordination and overview'], k: ['koordiner', 'planlæg', 'projektstyring', 'arrangement', 'overblik', 'struktur', 'organisere', 'organiseret', 'coordinat', 'planning', 'project management', 'organised', 'organized', 'structured'],
       e: ['Planlagde 150-års jubilæet i Dansk Røde Kors med leverandørkontakt, prisforhandling og deltageradministration.', 'Planned the Danish Red Cross 150th anniversary, including supplier contact, price negotiation and participant administration.'] },
-    { s: 'm', h: '#cases', l: ['Kommunikation', 'Communication'], k: ['kommunikation', 'kommunikere', 'formidl', 'skriftlig', 'tekster', 'content', 'communicat', 'writing', 'written'],
+    { s: 'm', h: '#cases', l: ['Kommunikation', 'Communication'], k: ['kommunikation', 'kommunikere', 'formidl', 'skriftlig', 'tekster', 'communicat', 'writing', 'written'],
       e: ['Skrev jobopslag, rekrutterings- og introduktionsmateriale og indhold til LinkedIn.', 'Wrote job ads, recruitment and induction material, and content for LinkedIn.'] },
     { s: 'm', h: '#erfaring', l: ['Samarbejde og service', 'Collaboration and service'], k: ['samarbejd', 'relation', 'service', 'dialog', 'interessent', 'tværgående', 'tværfaglig', 'stakeholder', 'collaborat', 'cooperat', 'teamwork'],
       e: ['Samarbejdede med interne og eksterne aktører i Dansk Røde Kors og har haft daglig kontakt med mange forskellige mennesker i detailhandlen og hos Primos.', 'Worked with internal and external partners at the Danish Red Cross and have had daily contact with many different people in retail and at Primos.'] },
@@ -394,10 +409,12 @@ button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
   C.forEach(c => { if (c.k) c.rx = new RegExp('(?<![a-zæøå0-9])(' + c.k.map(w => esc(w) + (['sap', 'ats', 'apv'].includes(w) ? '(?![a-zæøå])' : '')).join('|') + ')[a-zæøå-]*', 'gi'); else c.rx = new RegExp(c.r.source, 'gi'); });
   const EX = L('Vi søger en HR-konsulent til rekruttering og onboarding. Du skal skrive jobopslag, koordinere ansættelsesforløb og udvikle vores introduktionsprogram for nye medarbejdere. Du har en relevant akademisk uddannelse, er struktureret og god til at samarbejde på tværs af organisationen. Erfaring med dataanalyse og evaluering er en fordel, og du har kendskab til GDPR. Har du erfaring med lønadministration og et HR-system som SAP, er det et plus. Du har kørekort B. (Eksempel)',
     'We are looking for an HR consultant for recruitment and onboarding. You will write job ads, coordinate hiring processes and develop our induction programme for new employees. You hold a relevant academic degree, are structured and good at collaborating across the organisation. Experience with data analysis and evaluation is an advantage, and you know GDPR. Experience with payroll and an HR system such as SAP is a plus. You hold a driving licence. (Example)');
-  const sec = document.getElementById('match'), txt = document.getElementById('m-txt'), res = document.getElementById('m-res');
+  const sec = document.getElementById('match'), txt = document.getElementById('m-txt'), res = document.getElementById('m-res'), go = document.getElementById('m-go');
   const fg = sec.querySelector('.fg'), nEl = document.getElementById('m-n'), lEl = document.getElementById('m-l'), msg = document.getElementById('m-msg'), cta = document.getElementById('m-cta'), stat = document.getElementById('m-stat');
   const tr = (a, b) => { try { if (window.umami) umami.track(a, b); } catch (e) {} };
-  let source = L('indsat', 'pasted');
+  const grow = () => { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 320) + 'px'; };
+  txt.addEventListener('input', grow);
+  const countTo = (to) => { const from = parseInt(nEl.textContent) || 0, t0 = performance.now(), d = 900; const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); nEl.textContent = Math.round(from + (to - from) * e) + '%'; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
   const card = (c, words, i) => {
     const li = document.createElement('li'); li.style.setProperty('--k', i);
     li.innerHTML = '<b></b>' + (words.length ? '<div class="kw"></div>' : '') + '<p></p>' + (c.s === 'm' ? '<a></a>' : '');
@@ -406,22 +423,21 @@ button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
     if (c.s === 'm') { const a = li.querySelector('a'); a.href = c.h; a.textContent = L('Se mere', 'See more') + ' →'; }
     return li;
   };
-  const run = () => {
-    const t = (txt.value || '').toLowerCase();
-    if (t.trim().length < 40) { stat.textContent = L('Indsæt lidt mere af opslaget, så jeg har noget at matche på.', 'Paste a bit more of the job ad so there is something to match.'); return; }
-    stat.textContent = '';
-    const found = C.map(c => { const words = [...new Set((t.match(c.rx) || []).map(w => w.trim()))]; return words.length ? { c, words } : null; }).filter(Boolean);
+  const analyse = (raw, source) => {
+    const t = (raw || '').toLowerCase();
+    if (t.trim().length < 40) { stat.textContent = L('Indsæt lidt mere af opslaget, så der er noget at matche på.', 'Paste a bit more of the job ad so there is something to match.'); return; }
+    const found = C.map(c => { const words = [...new Set((t.match(c.rx) || []).map(w => w.trim().replace(/-+$/, '')))]; return words.length ? { c, words } : null; }).filter(Boolean);
     res.innerHTML = '';
     if (!found.length) {
-      res.hidden = true; fg.style.strokeDashoffset = 603; nEl.textContent = '0%'; cta.hidden = true; sec.classList.remove('done');
+      res.hidden = true; fg.style.strokeDashoffset = 603; countTo(0); cta.hidden = true; sec.classList.remove('done');
       msg.textContent = L('Jeg fandt ingen kendte kompetencer i teksten. Prøv med hele opslaget.', 'I found no known skills in the text. Try the full job ad.'); return;
     }
     const groups = { m: [], p: [], g: [] }; found.forEach(f => groups[f.c.s].push(f));
     const total = found.length, score = (groups.m.length + .5 * groups.p.length) / total, pct = Math.round(score * 100);
-    fg.style.strokeDashoffset = 603 * (1 - score); nEl.textContent = pct + '%'; lEl.textContent = 'match';
+    fg.style.strokeDashoffset = 603 * (1 - score); countTo(pct); lEl.textContent = L('match med opslaget', 'match with the ad');
     msg.textContent = L(`Jeres opslag efterspørger ${total} ting. Jeg har erfaring med ${groups.m.length}` + (groups.p.length ? `, delvist med ${groups.p.length}` : '') + (groups.g.length ? `, og ${groups.g.length} har jeg ikke endnu.` : '.'),
       `Your ad asks for ${total} things. I have experience with ${groups.m.length}` + (groups.p.length ? `, partly with ${groups.p.length}` : '') + (groups.g.length ? `, and ${groups.g.length} I do not have yet.` : '.'));
-    const meta = { m: [L('Det har jeg erfaring med', 'Where I have experience'), '✓'], p: [L('Delvist', 'Partly'), '½'], g: [L('Ikke i mit CV endnu', 'Not in my CV yet'), '\u25cb'] };
+    const meta = { m: [L('Det har jeg erfaring med', 'Where I have experience'), '✓'], p: [L('Delvist', 'Partly'), '½'], g: [L('Ikke i mit CV endnu', 'Not in my CV yet'), '○'] };
     ['m', 'p', 'g'].forEach(s => {
       if (!groups[s].length) return;
       const g = document.createElement('div'); g.className = 'grp ' + s;
@@ -435,35 +451,44 @@ button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
     res.appendChild(n);
     res.hidden = false; cta.hidden = false; sec.classList.add('done');
     tr('Matchede jobopslag', { match: pct + '%', fundet: total, kilde: source });
-    source = L('indsat', 'pasted');
   };
-  document.getElementById('m-go').addEventListener('click', run);
-  document.getElementById('m-ex').addEventListener('click', () => { txt.value = EX; source = L('eksempel', 'example'); run(); });
-  let deb; txt.addEventListener('input', () => { clearTimeout(deb); if (txt.value.trim().length > 200) deb = setTimeout(run, 700); });
-  /* Filer: tekst, PDF og Word læses lokalt */
-  const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  const readFile = async f => {
-    const name = (f.name || '').toLowerCase();
-    stat.textContent = L('Læser filen …', 'Reading the file …');
-    try {
-      let text = '';
-      if (name.endsWith('.pdf') || f.type === 'application/pdf') {
-        const pdfjs = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
-        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
-        const doc = await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise;
-        for (let i = 1; i <= Math.min(doc.numPages, 10); i++) { const c = await (await doc.getPage(i)).getTextContent(); text += c.items.map(x => x.str).join(' ') + '\n'; }
-      } else if (name.endsWith('.docx')) {
-        if (!window.mammoth) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');
-        text = (await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value;
-      } else text = await f.text();
-      txt.value = text.replace(/\s+\n/g, '\n').trim(); source = L('fil', 'file'); stat.textContent = ''; run();
-    } catch (e) { stat.textContent = L('Filen kunne ikke læses. Indsæt teksten i stedet.', 'The file could not be read. Paste the text instead.'); }
+  /* Link: hent opslaget via en læsetjeneste, med reserve */
+  const isUrl = v => /^(https?:\/\/|www\.)\S+$/i.test(v.trim());
+  const timed = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+  const viaJina = async u => { const r = await timed(fetch('https://r.jina.ai/' + u), 15000); if (!r.ok) throw new Error(r.status); return (await r.text()).replace(/\]\([^)]*\)/g, ']').replace(/!\[[^\]]*\]/g, ''); };
+  const viaAo = async u => {
+    const r = await timed(fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(u)), 15000); if (!r.ok) throw new Error(r.status);
+    const d = new DOMParser().parseFromString(await r.text(), 'text/html');
+    const ld = [...d.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { return JSON.parse(s.textContent); } catch (e) { return null; } }).filter(Boolean).flatMap(x => Array.isArray(x) ? x : (x['@graph'] || [x]));
+    const jp = ld.find(x => x && x['@type'] === 'JobPosting');
+    const jpText = jp ? new DOMParser().parseFromString((jp.title || '') + ' ' + (jp.description || ''), 'text/html').body.textContent : '';
+    d.querySelectorAll('script,style,noscript,svg').forEach(n => n.remove());
+    const body = (d.body ? d.body.textContent : '').replace(/\s+/g, ' ');
+    return jpText.length > 400 ? jpText : body;
   };
-  document.getElementById('m-file').addEventListener('change', e => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; });
-  const drop = document.getElementById('m-drop');
-  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
-  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
-  drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+  const fetchAd = async u => {
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    let text = '';
+    try { text = await viaJina(u); } catch (e) {}
+    if (text.replace(/\s+/g, ' ').length < 700) { try { const t2 = await viaAo(u); if (t2.length > text.length) text = t2; } catch (e) {} }
+    return text;
+  };
+  const run = async (source) => {
+    const v = txt.value.trim();
+    if (isUrl(v)) {
+      go.disabled = true; stat.textContent = L('Henter opslaget …', 'Fetching the job ad …');
+      const text = await fetchAd(v);
+      go.disabled = false;
+      if (text.replace(/\s+/g, ' ').length < 200) { stat.textContent = L('Opslaget kunne ikke hentes fra linket. Kopiér teksten fra opslaget og indsæt den i stedet.', 'The job ad could not be fetched from the link. Copy the text from the ad and paste it instead.'); return; }
+      const title = (text.match(/^Title:\s*(.+)$/m) || [])[1];
+      stat.textContent = L('Hentet', 'Fetched') + (title ? ': ' + title.replace(/ at [^,]*$/, '').slice(0, 120) : '');
+      analyse(text, 'link');
+    } else { stat.textContent = ''; analyse(v, source || L('tekst', 'text')); }
+  };
+  go.addEventListener('click', () => run());
+  txt.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
+  txt.addEventListener('paste', () => setTimeout(() => { if (isUrl(txt.value)) run(); else if (txt.value.trim().length > 200) run(); }, 60));
+  document.getElementById('m-ex').addEventListener('click', () => { txt.value = EX; grow(); run(L('eksempel', 'example')); });
 }
 </script>
 
@@ -502,34 +527,6 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
   </ul>
   <p class="tnote wrap">Relationer, empati og inklusion er mine topstyrker i min TalentX-talentprofil.</p>
 </section>
-
-<style>
-.tilgang{background:var(--tint)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,52px);position:relative}
-.steps::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:2px;background:linear-gradient(90deg,var(--acc),var(--mint))}
-.steps li{position:relative;text-align:center;padding-inline:4px}
-.steps .n{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 16px;border-radius:50%;background:var(--card);border:2px solid var(--acc);color:var(--acc);position:relative}
-.steps li:nth-child(4) .n{background:var(--acc);color:var(--card)}
-.steps .n svg{width:22px;height:22px}
-.steps b{display:block;font-size:18px;margin-bottom:6px}
-.steps span{display:block;color:var(--mut);font-size:15.5px;line-height:1.5}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps::before{left:23px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--acc),var(--mint))}.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:18px;text-align:left;padding-bottom:24px}.steps .n{margin:0;grid-row:span 2}}
-</style>
-<section class="tilgang band" id="tilgang">
-  <div class="wrap">
-    <h2>Fra behov til en god start</h2>
-    <p class="sub">Sådan vil jeg gribe ansættelsesforløbet an, fra den første dialog med lederen til opfølgningen efter de første måneder.</p>
-    <ol class="steps" style="padding:0;list-style:none">
-      <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 20l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><b>Forstå behovet</b><span>Afklare med lederen, hvilke kompetencer der reelt er brug for, og udfordre forståelsen, når det giver mening.</span></li>
-      <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M19 14v6M16 17h6"/></svg></span><b>Møde kandidaten</b><span>Relevante spørgsmål og interviewteknik, der møder kandidaten ud fra eget perspektiv.</span></li>
-      <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></svg></span><b>Fair vurdering</b><span>Et alsidigt kandidatfelt, tydelige faglige kriterier og en ordentlig proces uanset udfald.</span></li>
-      <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg></span><b>Onboarding</b><span>Et fælles introforløb med plads til den enkeltes faglige behov, teamet og kulturen.</span></li>
-      <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><b>Opfølgning</b><span>Redskaber, der gør det nemt for lederen at følge op, og feedback, der forbedrer forløbene.</span></li>
-    </ol>
-    <div style="margin-top:32px"><a class="btn" href="#arbejdsform" style="background:var(--pet);color:#fff">Læs om mine principper og metoder</a></div>
-  </div>
-</section>
-
 <style>
 .cases{background:var(--bg)}
 .case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(32px,4vw,56px)}
@@ -644,34 +641,6 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
     </ul>
   </div>
 </section>
-
-<style>
-.komp{background:var(--tint)}
-.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
-.grid6 li{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 1px 0 var(--line)}
-.grid6 i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--pet);color:var(--mint);margin-bottom:16px}
-.grid6 svg{width:23px;height:23px}
-.grid6 b{display:block;font-size:19px;margin-bottom:6px}
-.grid6 p{color:var(--mut);font-size:15.5px}
-.grid6 em{display:block;margin-top:12px;font-style:normal;font-size:14px;font-weight:600;color:var(--acc)}
-@media(max-width:900px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid6{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="komp band" id="kompetencer">
-  <div class="wrap">
-    <h2>Kompetencer med rod i praksis</h2>
-    <p class="sub">Hver kompetence bygger på konkrete opgaver fra praktik, job og studie.</p>
-    <ul class="grid6">
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M19 14v6M16 17h6"/></svg></i><b>Rekruttering og employer branding</b><p>Stillingsopslag, karriereside, LinkedIn-indhold og jobmesser, der formidler kulturen.</p><em>AskCody · Dansk Røde Kors</em></li>
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg></i><b>Onboarding</b><p>Introduktion, der tager højde for teamets opgaver, kultur og sociale relationer. Hertil introduktionsmateriale til nye frivillige.</p><em>AskCody · Dansk Røde Kors</em></li>
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 20l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg></i><b>Kvalitativ og kvantitativ analyse</b><p>Interviews og observationer af medarbejderoplevelser samt dataanalyse i Python med statistik, NLP og machine learning.</p><em>AskCody · Aalborg Universitet</em></li>
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i><b>Behovsafdækning</b><p>Stiller relevante spørgsmål, lytter aktivt og forstår forskellige behov.</p><em>Primos</em></li>
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></i><b>Koordinering</b><p>Jubilæumsarrangement og jobmesseaktiviteter fra leverandørkontakt og planlægning til deltageradministration.</p><em>Dansk Røde Kors · AskCody</em></li>
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></i><b>HR-administration og GDPR</b><p>Personalehåndbog og GDPR-dokumentation i SharePoint samt løbende HR-administration.</p><em>AskCody</em></li>
-    </ul>
-  </div>
-</section>
-
 <style>
 .udd .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
 .edu{margin-top:28px;display:grid;gap:18px}
@@ -734,6 +703,16 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chips2 span{font-size:13.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 .pgrid li.big .chips2 span{border-color:color-mix(in srgb,var(--mint) 30%,transparent);color:var(--od2)}
+.more{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);interpolate-size:allow-keywords}
+.more summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:600;color:var(--acc);padding:4px 0}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px;transition:rotate .3s,translate .3s}
+.more[open] summary::after{rotate:225deg;translate:0 2px}
+.more::details-content{block-size:0;overflow:hidden;transition:block-size .4s cubic-bezier(.2,.7,.2,1),content-visibility .4s allow-discrete}
+.more[open]::details-content{block-size:auto}
+.mini{display:grid;gap:12px;padding-top:10px}
+.mini p{margin:0;font-size:15px;color:var(--mut)}
+.mini b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
 @media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="proj band" id="projekter">
@@ -743,9 +722,12 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
     <ul class="pgrid">
       <li class="big"><span class="ptag">Speciale · kvalitativt casestudie</span><h3>Hybridarbejde, tillid og fællesskab</h3><p>Kvalitativt casestudie baseret på fem semistrukturerede medarbejderinterviews med fokus på organisationskultur, tillid, fællesskab og organisatorisk retfærdighed i det moderne arbejdsliv. Analysen viste spændinger mellem organisationens formelle værdier og medarbejdernes oplevelser i praksis.</p><p class="find"><b>Hovedfund:</b> Hybridarbejde opleves som en kilde til fleksibilitet, trivsel og koncentration, men kan samtidig medføre øget selvkontrol, arbejdsintensivering og ulige adgang til tillid og fællesskab. Det understreger betydningen af tydelig ledelse, organisatorisk retfærdighed og gennemsigtige rammer.</p><div class="chips2"><span>Semistrukturerede interviews</span><span>Organisationskultur</span><span>Organisatorisk retfærdighed</span></div></li>
       <li><span class="ptag">Kvalitativt casestudie</span><h3>4-dages arbejdsuge: en produktionsvirksomheds erfaringer</h3><p>Casestudie af indførelsen og tilbagerulningen af en 4-dages arbejdsuge hos SystemTeknik, baseret på interviews med medarbejdere og ledelse.</p><p class="find"><b>Indsigt:</b> Samme forandring blev oplevet forskelligt af medarbejdere og ledelse, og medarbejdernes livssituation og hverdagsrytmer prægede, hvordan den nye arbejdsform blev modtaget.</p><div class="chips2"><span>Forandringsprocesser</span><span>Work-life balance</span><span>Interviews</span></div></li>
-      <li><span class="ptag">Social Data Science · 2024</span><h3>Prædiktiv modellering og machine learning</h3><p>Udvikling og validering af et neuralt netværk til samtidig forudsigelse af to kontinuerte udfaldsvariable, med SHAP til fortolkning af modellens resultater.</p><div class="chips2"><span>Python</span><span>Neurale netværk</span><span>NLP</span><span>Klyngeanalyse</span><span>SHAP</span></div></li>
-      <li><span class="ptag">Social Data Science</span><h3>Klimaholdninger på sociale medier</h3><p>Tekstanalyse af amerikanske klimaholdninger på Twitter i forbindelse med USA's udmelding af Parisaftalen, med datarensning, sentimentanalyse og visualisering af geografiske forskelle.</p><div class="chips2"><span>Python</span><span>NLP</span><span>VADER</span><span>Datavisualisering</span></div></li>
-      <li><span class="ptag">Kvantitativ analyse</span><h3>Klimaholdninger og socioøkonomisk baggrund</h3><p>Undersøgelse af sammenhængen mellem socioøkonomiske forhold og individuelle klimaholdninger gennem statistisk analyse og regressionsmodeller.</p><div class="chips2"><span>Regressionsanalyse</span><span>Statistik</span><span>Formidling</span></div></li>
+      <li class="sds"><span class="ptag">Social Data Science · 3 projekter</span><h3>Data og analyse i Python</h3><p>Tre projekter fra metodespecialiseringen med machine learning, tekstanalyse og regression.</p><div class="chips2"><span>Python</span><span>Machine learning</span><span>NLP</span><span>Regression</span></div>
+        <details class="more"><summary>Se de tre projekter</summary><div class="mini">
+          <p><b>Prædiktiv modellering og machine learning (2024)</b> Et neuralt netværk, der forudsiger to kontinuerte udfaldsvariable, fortolket med SHAP.</p>
+          <p><b>Klimaholdninger på sociale medier</b> Tekstanalyse af amerikanske klimaholdninger på Twitter omkring USA's udmelding af Parisaftalen.</p>
+          <p><b>Klimaholdninger og socioøkonomisk baggrund</b> Statistisk analyse og regressionsmodeller af sammenhængen mellem socioøkonomi og klimaholdninger.</p>
+        </div></details></li>
     </ul>
   </div>
 </section>
@@ -1112,7 +1094,7 @@ footer{background:var(--pet2);color:var(--od4);font-size:14px;text-align:center;
 
   /* Fremdrift i siden med klikbare afsnit */
   const RAIL = {
-    profil: [['match', 'Match med opslag'], ['om', 'Om mig'], ['cases', 'Cases'], ['erfaring', 'Erfaring'], ['kompetencer', 'Kompetencer'], ['projekter', 'Projekter'], ['kontakt', 'Kontakt']],
+    profil: [['match', 'Match med opslag'], ['om', 'Om mig'], ['cases', 'Cases'], ['erfaring', 'Erfaring'], ['uddannelse', 'Uddannelse'], ['projekter', 'Projekter'], ['kontakt', 'Kontakt']],
     arbejde: [['a-rejse', 'Fra behov til start'], ['a-principper', 'Principper'], ['a-onboarding', 'Onboarding'], ['a-opfoelgning', 'Opfølgning'], ['kontakt', 'Kontakt']]
   };
   const rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Hop til afsnit');
