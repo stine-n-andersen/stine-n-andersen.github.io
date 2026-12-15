@@ -2,11 +2,15 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
+<script>try{var T=localStorage.getItem("sa-theme"),M=localStorage.getItem("sa-mode");if(T)document.documentElement.dataset.theme=T;if(M)document.documentElement.dataset.mode=M}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stine Nørgaard Andersen | Sociolog, rekruttering og onboarding</title>
 <meta name="description" content="Stine Nørgaard Andersen, cand.scient.soc. fra Aalborg Universitet med erfaring i rekruttering, onboarding og employer branding. Profil, cases, projekter og kontakt.">
 <meta name="author" content="Stine Nørgaard Andersen">
 <link rel="canonical" href="https://stine-n-andersen.github.io/">
+<link rel="alternate" hreflang="da" href="https://stine-n-andersen.github.io/">
+<link rel="alternate" hreflang="en" href="https://stine-n-andersen.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://stine-n-andersen.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Stine Nørgaard Andersen | Sociolog med fokus på rekruttering og onboarding">
 <meta property="og:description" content="Cand.scient.soc. med praktisk HR-erfaring fra AskCody og Dansk Røde Kors. Se profil, cases og projekter.">
@@ -19,7 +23,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1f22);--ink:light-dark(#13262a,#e6f0ee);--mut:light-dark(#4f6267,#a9c0bd);--tint:light-dark(#eef6f4,#0e2a2e);--line:light-dark(#d6e5e2,#1f4045);--acc:light-dark(#13706a,#86d2c4);--card:light-dark(#ffffff,#123237);--pet:#0f3338;--pet2:#0b2a2e;--mint:#86d2c4}
+html{color-scheme:light dark}
+html[data-mode="light"]{color-scheme:light}html[data-mode="dark"]{color-scheme:dark}
+:root,html[data-theme="petrol"]{--pet:#0f3338;--pet2:#0b2a2e;--pet3:#16474d;--mint:#86d2c4;--accs:#13706a;--acc:light-dark(#13706a,#86d2c4);--tint:light-dark(#eef6f4,#0e2a2e);--line:light-dark(#d6e5e2,#1f4045);--bg:light-dark(#ffffff,#0a1f22);--card:light-dark(#ffffff,#123237);--ink:light-dark(#13262a,#e6f0ee);--mut:light-dark(#4f6267,#a9c0bd);--od1:#eef5f4;--od2:#d3e4e1;--od3:#b5cfcb;--od4:#93b2ae}
+html[data-theme="blaa"]{--pet:#10243d;--pet2:#0b1a2d;--pet3:#1a3a60;--mint:#9cc4ec;--accs:#2b62a3;--acc:light-dark(#2b62a3,#9cc4ec);--tint:light-dark(#eef3f9,#0e1c2e);--line:light-dark(#d5e0ec,#1f3350);--bg:light-dark(#ffffff,#0a1524);--card:light-dark(#ffffff,#13253c);--ink:light-dark(#13213a,#e6edf6);--mut:light-dark(#505e70,#a8b8cc);--od1:#eef3fa;--od2:#d4e0ee;--od3:#b4c6dc;--od4:#93a8c2}
+html[data-theme="aubergine"]{--pet:#2b1838;--pet2:#1f1029;--pet3:#432a57;--mint:#d7b1ea;--accs:#7b3fa0;--acc:light-dark(#7b3fa0,#d7b1ea);--tint:light-dark(#f6f0fa,#21142c);--line:light-dark(#e6dcee,#3a2a48);--bg:light-dark(#ffffff,#170d20);--card:light-dark(#ffffff,#2a1a37);--ink:light-dark(#24172e,#f0e8f5);--mut:light-dark(#62566b,#bfb0ca);--od1:#f6eefa;--od2:#e3d3ec;--od3:#c8b3d6;--od4:#a993bb}
+html[data-theme="sand"]{--pet:#3a2618;--pet2:#2a1b10;--pet3:#5a3b24;--mint:#f0c08a;--accs:#a3561f;--acc:light-dark(#a3561f,#f0c08a);--tint:light-dark(#faf3ec,#24180f);--line:light-dark(#eadccd,#46321f);--bg:light-dark(#ffffff,#1a120b);--card:light-dark(#ffffff,#2c1f14);--ink:light-dark(#2a1d12,#f5ece3);--mut:light-dark(#6a5a4c,#cdb9a5);--od1:#faf1e8;--od2:#ecdccb;--od3:#d4bea6;--od4:#b59c83}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -40,15 +49,15 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;font-we
 nav{background:color-mix(in srgb,var(--pet) 84%,transparent);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);transition:box-shadow .3s;view-transition-name:site-nav}
 nav.scrolled{box-shadow:0 12px 30px -20px rgba(0,0,0,.7)}
 nav .links a{transition:background .2s,color .2s}
-nav .links a.cur{color:#fff;background:rgba(134,210,196,.16)}
+nav .links a.cur{color:#fff;background:color-mix(in srgb,var(--mint) 16%,transparent)}
 /* Scrollbar-indikator */
-.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none;background:linear-gradient(90deg,#13706a,#86d2c4);transform-origin:0 50%;transform:scaleX(var(--p,0));view-transition-name:prog}
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none;background:linear-gradient(90deg,var(--accs),var(--mint));transform-origin:0 50%;transform:scaleX(var(--p,0));view-transition-name:prog}
 @supports (animation-timeline: scroll()){.prog{animation:prog linear both;animation-timeline:scroll(root)}@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
 /* Rolig lysbevægelse i toppen */
 .hero{position:relative;isolation:isolate}
 .hero::before,.hero::after{content:"";position:absolute;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none}
-.hero::before{top:-38vmax;left:-22vmax;background:radial-gradient(circle,rgba(42,140,128,.42),transparent 62%)}
-.hero::after{bottom:-44vmax;right:-26vmax;background:radial-gradient(circle,rgba(134,210,196,.16),transparent 62%)}
+.hero::before{top:-38vmax;left:-22vmax;background:radial-gradient(circle,color-mix(in srgb,var(--accs) 50%,transparent),transparent 62%)}
+.hero::after{bottom:-44vmax;right:-26vmax;background:radial-gradient(circle,color-mix(in srgb,var(--mint) 16%,transparent),transparent 62%)}
 @media (prefers-reduced-motion:no-preference){
   .hero::before{animation:drift1 24s ease-in-out infinite alternate}
   .hero::after{animation:drift2 28s ease-in-out infinite alternate}
@@ -62,7 +71,7 @@ nav .links a.cur{color:#fff;background:rgba(134,210,196,.16)}
   /* Tidslinjen tegnes, mens man scroller */
   @supports (animation-timeline: view()){
     .tl{position:relative;isolation:isolate}
-    .tl::after{content:"";position:absolute;z-index:-1;left:-2px;top:0;width:2px;height:100%;background:linear-gradient(180deg,#13706a,#86d2c4);transform-origin:50% 0;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 55%}
+    .tl::after{content:"";position:absolute;z-index:-1;left:-2px;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--accs),var(--mint));transform-origin:50% 0;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 55%}
     @keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
   }
   /* Blød overgang mellem profil og "Sådan arbejder jeg" */
@@ -77,35 +86,71 @@ nav .links a.cur{color:#fff;background:rgba(134,210,196,.16)}
 @keyframes vt-in{from{opacity:0;transform:translateY(14px);filter:blur(3px)}}
 /* Lys der følger musen på kortene */
 :is(.traits li,.grid6 li,.pgrid li,.prin li,.ev li,.cards li,.duo>div){position:relative;isolation:isolate}
-:is(.traits li,.grid6 li,.pgrid li,.prin li,.ev li,.cards li,.duo>div)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(134,210,196,.26),transparent 65%)}
+:is(.traits li,.grid6 li,.pgrid li,.prin li,.ev li,.cards li,.duo>div)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--mint) 26%,transparent),transparent 65%)}
 @media (hover:hover) and (pointer:fine){
   :is(.traits li,.grid6 li,.pgrid li,.prin li,.ev li,.cards li,.duo>div):hover::after{opacity:1}
   :is(.traits li,.grid6 li,.pgrid li,.prin li){transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-  :is(.traits li,.grid6 li,.pgrid li,.prin li):hover{transform:translateY(-4px);box-shadow:0 22px 44px -28px rgba(15,51,56,.55)}
+  :is(.traits li,.grid6 li,.pgrid li,.prin li):hover{transform:translateY(-4px);box-shadow:0 22px 44px -28px color-mix(in srgb,var(--pet) 55%,transparent)}
 }
 @media (prefers-reduced-motion:reduce){:is(.traits li,.grid6 li,.pgrid li,.prin li):hover{transform:none}}
 /* Dybde i portrættet, lys der følger musen og magnetiske knapper */
 .match .ph,.match .org,.match .tag{translate:calc(var(--tx,0) * var(--z,0) * 1px) calc(var(--ty,0) * var(--z,0) * 1px)}
 .match .ph{--z:-9}.match .org{--z:14}.match .tag.m{--z:20}.match .tag.x{--z:26}.match .tag.o{--z:16}
 .match .ph,.match .org{transition:transform 1.1s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
-.hero .glow{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(520px circle at var(--gx,70%) var(--gy,40%),rgba(134,210,196,.13),transparent 60%)}
+.hero .glow{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(520px circle at var(--gx,70%) var(--gy,40%),color-mix(in srgb,var(--mint) 13%,transparent),transparent 60%)}
 .hero:hover .glow{opacity:1}
 .mag{transition:translate .35s cubic-bezier(.2,.7,.2,1),transform .15s,background .15s;translate:var(--bx,0) var(--by,0)}
 @media (prefers-reduced-motion:reduce){.match .ph,.match .org,.match .tag,.mag{translate:none}.hero .glow{display:none}}
+/* Sprog og farver i menuen */
+nav .tools{display:flex;align-items:center;gap:8px;position:relative;flex:none}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--mint) 12%,transparent);font-size:13px;font-weight:700;letter-spacing:.03em}
+.lang>*{padding:7px 10px;border-radius:999px;text-decoration:none;color:var(--od3);line-height:1}
+.lang [aria-current]{background:var(--mint);color:var(--pet2)}
+.lang a:hover{color:#fff}
+.themebtn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:color-mix(in srgb,var(--mint) 12%,transparent);color:var(--od1);cursor:pointer;transition:background .2s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.themebtn:hover,.themebtn[aria-expanded="true"]{background:color-mix(in srgb,var(--mint) 24%,transparent);transform:rotate(-20deg)}
+.themepop{position:absolute;right:0;top:calc(100% + 12px);width:240px;padding:16px;border-radius:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 24px 50px -22px rgba(0,0,0,.5);z-index:80;transform-origin:top right;animation:popin .22s cubic-bezier(.2,.7,.2,1)}
+.themepop[hidden]{display:none}
+@keyframes popin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.themepop .tl2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 9px}
+.sw{display:flex;gap:10px;margin-bottom:16px}
+.sw button{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--acc)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:12px;background:var(--tint)}
+.seg button{border:0;background:none;color:var(--ink);font:600 14px/1 "DM Sans",system-ui,sans-serif;padding:10px 0;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+@media(max-width:700px){nav .wrap{position:relative}nav .tools{position:absolute;top:8px;right:max(5vw,16px)}}
+html{transition:background-color .3s}
+/* Fremdrift i siden */
+.prog{height:4px}
+.rail{position:fixed;right:20px;top:50%;translate:0 -50%;z-index:40;width:30px;height:min(58vh,480px);padding:14px 0;border-radius:999px;background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 16px 40px -24px rgba(0,0,0,.45);display:none}
+.rail .in2{position:relative;height:100%}
+.rail .track{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:3px;background:color-mix(in srgb,var(--acc) 18%,transparent);overflow:hidden}
+.rail .fill{position:absolute;inset:0;border-radius:3px;background:linear-gradient(180deg,var(--accs),var(--mint));transform-origin:50% 0;transform:scaleY(var(--p,0))}
+@supports (animation-timeline: scroll()){.rail .fill{animation:fillY linear both;animation-timeline:scroll(root)}@keyframes fillY{from{transform:scaleY(0)}to{transform:scaleY(1)}}}
+.rail a{position:absolute;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--card);border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);transition:transform .3s cubic-bezier(.3,1.4,.5,1),background .3s,border-color .3s,box-shadow .3s}
+.rail a.past{background:var(--acc);border-color:var(--acc)}
+.rail a.cur{transform:scale(1.45);background:var(--accs);border-color:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 28%,transparent)}
+.rail a span{position:absolute;right:calc(100% + 16px);top:50%;translate:8px -50%;white-space:nowrap;font-size:13px;font-weight:600;line-height:1;padding:7px 11px;border-radius:999px;background:var(--pet);color:#fff;opacity:0;pointer-events:none;transition:opacity .2s,translate .25s;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.rail a.cur span{scale:.7}
+.rail a:hover span,.rail a:focus-visible span,.rail a.show span{opacity:1;translate:0 -50%}
+@media(min-width:1180px){.rail{display:block}.prog{display:none}}
+@media (prefers-reduced-motion:reduce){.rail a,.rail a span{transition:none}}
 </style>
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
 
 <style>
-nav{position:relative;z-index:5;background:var(--pet);color:#e8f1f0;border-bottom:1px solid rgba(134,210,196,.15)}
+nav{position:relative;z-index:5;background:var(--pet);color:var(--od1);border-bottom:1px solid color-mix(in srgb,var(--mint) 15%,transparent)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
 nav .me{font-weight:700;text-decoration:none;white-space:nowrap}
 nav .links{display:flex;gap:4px;overflow-x:auto}
-nav .links a{flex:none;text-decoration:none;color:#c4dad7;padding:10px 12px;border-radius:999px;font-size:15px;font-weight:500}
-nav .links a:hover{background:rgba(134,210,196,.12);color:#fff}
-nav .links a.tabl{color:var(--mint);box-shadow:inset 0 0 0 1.5px rgba(134,210,196,.5)}
-nav .links a.on{background:var(--mint);color:#0b2a2e;box-shadow:none}
+nav .links a{flex:none;text-decoration:none;color:var(--od3);padding:10px 12px;border-radius:999px;font-size:15px;font-weight:500}
+nav .links a:hover{background:color-mix(in srgb,var(--mint) 12%,transparent);color:#fff}
+
+nav .links a.on{background:color-mix(in srgb,var(--mint) 18%,transparent);color:#fff}
 [hidden]{display:none!important}
 @media(min-width:900px){nav{position:sticky;top:0}}
 @media(max-width:700px){nav .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-block:8px}nav .links{width:100%;margin-inline:-12px}}
@@ -116,33 +161,50 @@ nav .links a.on{background:var(--mint);color:#0b2a2e;box-shadow:none}
     <div class="links">
       <a href="#om">Om mig</a><a href="#arbejdsform" class="tabl">Sådan arbejder jeg</a><a href="#cases">Cases</a><a href="#erfaring">Erfaring</a><a href="#projekter">Projekter</a><a href="#kontakt">Kontakt</a>
     </div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Sprog"><span aria-current="true">DA</span><a href="en/" hreflang="en" lang="en" data-lang="en">EN</a></div>
+      <button class="themebtn" type="button" aria-label="Skift farver" aria-expanded="false" aria-controls="themepop"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg></button>
+      <div class="themepop" id="themepop" hidden>
+        <p class="tl2">Farve</p>
+        <div class="sw" role="group" aria-label="Farve">
+          <button type="button" data-theme="petrol" style="--a:#13706a;--b:#86d2c4" aria-label="Petrol"></button>
+          <button type="button" data-theme="blaa" style="--a:#2b62a3;--b:#9cc4ec" aria-label="Blå"></button>
+          <button type="button" data-theme="aubergine" style="--a:#7b3fa0;--b:#d7b1ea" aria-label="Aubergine"></button>
+          <button type="button" data-theme="sand" style="--a:#a3561f;--b:#f0c08a" aria-label="Sand"></button>
+        </div>
+        <p class="tl2">Visning</p>
+        <div class="seg" role="group" aria-label="Visning">
+          <button type="button" data-mode="auto">Auto</button><button type="button" data-mode="light">Lys</button><button type="button" data-mode="dark">Mørk</button>
+        </div>
+      </div>
+    </div>
   </div>
 </nav>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 85% 10%,#16474d 0%,var(--pet) 55%,var(--pet2) 100%);color:#eef5f4;overflow:hidden}
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--pet3) 0%,var(--pet) 55%,var(--pet2) 100%);color:var(--od1);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero .kick{color:var(--mint);font-weight:600;font-size:16px;margin-bottom:14px}
 .hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:700;color:#fff}
-.hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.4;margin-top:18px;color:#e2eeec;max-width:30ch}
-.hero .txt{margin-top:14px;color:#b9d1ce;max-width:52ch}
+.hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.4;margin-top:18px;color:var(--od2);max-width:30ch}
+.hero .txt{margin-top:14px;color:var(--od3);max-width:52ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn.p{background:var(--mint);color:#0b2a2e}
-.btn.g{border-color:rgba(134,210,196,.45);color:#eaf4f2}
-.btn.g:hover{background:rgba(134,210,196,.1)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:36px;background:rgba(134,210,196,.18);border-radius:16px;overflow:hidden}
-.facts li{background:rgba(11,42,46,.75);padding:14px 16px}
+.btn.p{background:var(--mint);color:var(--pet2)}
+.btn.g{border-color:color-mix(in srgb,var(--mint) 45%,transparent);color:var(--od1)}
+.btn.g:hover{background:color-mix(in srgb,var(--mint) 10%,transparent)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:36px;background:color-mix(in srgb,var(--mint) 18%,transparent);border-radius:16px;overflow:hidden}
+.facts li{background:color-mix(in srgb,var(--pet2) 75%,transparent);padding:14px 16px}
 .facts b{display:block;color:#fff;font-size:16px}
-.facts span{color:#9fbdb9;font-size:14px}
+.facts span{color:var(--od4);font-size:14px}
 .match{position:relative;aspect-ratio:1/1;width:100%;max-width:500px;justify-self:center}
-.match .org{position:absolute;right:0;bottom:2%;width:60%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(134,210,196,.55);background:radial-gradient(circle at 35% 35%,rgba(134,210,196,.28),rgba(134,210,196,.04) 70%)}
-.match .org::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(134,210,196,.35)}
-.match .ph{position:absolute;left:0;top:0;width:68%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px rgba(134,210,196,.14),0 30px 60px -20px rgba(0,0,0,.55)}
+.match .org{position:absolute;right:0;bottom:2%;width:60%;aspect-ratio:1;border-radius:50%;border:2px solid color-mix(in srgb,var(--mint) 55%,transparent);background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--mint) 28%,transparent),color-mix(in srgb,var(--mint) 4%,transparent) 70%)}
+.match .org::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--mint) 35%,transparent)}
+.match .ph{position:absolute;left:0;top:0;width:68%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px color-mix(in srgb,var(--mint) 14%,transparent),0 30px 60px -20px rgba(0,0,0,.55)}
 .match .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .tag{position:absolute;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
-.tag.m{left:2%;bottom:24%;background:#fff;color:#0f3338}
-.tag.o{right:2%;bottom:-1%;background:#0b2a2e;color:var(--mint);border:1px solid rgba(134,210,196,.4)}
-.tag.x{left:56%;top:56%;transform:translate(-50%,-50%);background:var(--mint);color:#0b2a2e}
+.tag.m{left:2%;bottom:24%;background:#fff;color:var(--pet)}
+.tag.o{right:2%;bottom:-1%;background:var(--pet2);color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 40%,transparent)}
+.tag.x{left:56%;top:56%;transform:translate(-50%,-50%);background:var(--mint);color:var(--pet2)}
 .dot{position:absolute;border-radius:50%;background:var(--mint)}
 /* Animation: Det rette match */
 .match{--d:0}
@@ -196,115 +258,211 @@ nav .links a.on{background:var(--mint);color:#0b2a2e;box-shadow:none}
 </header>
 
 <style>
-.mg .panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:28px;background:var(--tint)}
+.mg .panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:28px;background:var(--tint)}
 .mg .kick2{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:14px}
-.chips4{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chips4 button{font:600 15.5px/1.2 "DM Sans",system-ui,sans-serif;padding:10px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .15s}
-.chips4 button:hover{border-color:var(--acc);transform:translateY(-1px)}
-.chips4 button[aria-pressed="true"]{background:var(--pet);border-color:var(--pet);color:#fff}
-.chips4 button[aria-pressed="true"]::before{content:"✓";color:var(--mint)}
-.chips4 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.drop{position:relative;margin-top:20px}
+.drop textarea{width:100%;min-height:150px;resize:vertical;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 15.5px/1.55 "DM Sans",system-ui,sans-serif;transition:border-color .2s,box-shadow .2s}
+.drop textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.drop .dropmsg{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;border:2px dashed var(--acc);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--acc);font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.drop.drag .dropmsg{opacity:1}
+.mrow2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.btn.o{border-color:var(--acc);color:var(--acc);cursor:pointer}
+.btn.d{background:var(--pet);color:#fff;cursor:pointer}
+button.btn{font:600 16px/1 "DM Sans",system-ui,sans-serif}
+.lnk{border:0;background:none;padding:8px 4px;color:var(--acc);font:600 15px/1 "DM Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.priv{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}
+.priv svg{flex:none}
+.mstat{margin-top:10px;font-size:14.5px;color:var(--acc);font-weight:600;min-height:1.4em}
 .meter{display:grid;justify-items:center;text-align:center;gap:14px}
 .ring{position:relative;width:min(210px,58vw);aspect-ratio:1}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:13}
 .ring .bg{stroke:var(--line)}
-.ring .fg{stroke:#13706a;stroke-linecap:round;stroke-dasharray:603;stroke-dashoffset:603;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
-.mg.done .ring .fg{stroke:url(#mgGrad)}
+.ring .fg{stroke:url(#mgGrad);stroke-linecap:round;stroke-dasharray:603;stroke-dashoffset:603;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
 .ring .val{position:absolute;inset:0;display:grid;place-content:center}
-.ring .val b{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:700}
+.ring .val b{font-size:clamp(36px,4vw,48px);line-height:1;font-weight:700}
 .ring .val span{font-size:14px;color:var(--mut);margin-top:6px}
 .mg.done .ring{animation:bump .6s cubic-bezier(.3,1.5,.5,1)}
-@keyframes bump{40%{transform:scale(1.06)}}
-.meter p{max-width:32ch;color:var(--mut)}
+@keyframes bump{40%{transform:scale(1.05)}}
+.meter p{max-width:30ch;color:var(--mut)}
 .mg.done .meter p{color:var(--ink);font-weight:600}
 .meter .cta{justify-content:center;margin-top:0}
-.btn.o{border-color:var(--acc);color:var(--acc)}
-.btn.d{background:var(--pet);color:#fff}
-.ev{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ev:not(:empty){margin-top:22px}
-.ev li{padding:20px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line);animation:pop .45s cubic-bezier(.2,.7,.2,1) both}
-.ev .tg{font-size:13px;font-weight:600;color:var(--acc)}
-.ev b{display:block;font-size:18.5px;margin-top:2px}
-.ev p{margin-top:6px;font-size:15.5px}
+.res{display:grid;gap:26px;margin-top:28px}
+.res[hidden]{display:none}
+.grp h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.grp h3 i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--accs)}
+.grp.p h3 i{background:#b7791f}.grp.g h3 i{background:var(--mut)}
+.grp h3 small{font-size:14px;font-weight:500;color:var(--mut)}
+.ev{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.grp.p .ev,.grp.g .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev li{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);animation:pop .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0) * 60ms)}
+.grp.g .ev li{background:transparent;border-style:dashed}
+.ev b{display:block;font-size:17.5px}
+.ev p{margin-top:6px;font-size:15px}
+.ev .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ev .kw mark{font-size:12.5px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--mint) 35%,transparent);padding:3px 8px;border-radius:999px}
 .ev a{display:inline-block;margin-top:10px;font-weight:600;color:var(--acc);text-decoration:none}
 .ev a:hover{text-decoration:underline}
+.note{font-size:14px;color:var(--mut)}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-@media(max-width:900px){.mg .panel{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:minmax(0,1fr)}.ring{width:150px}.ring .val b{font-size:30px}}
+@media(max-width:900px){.mg .panel{grid-template-columns:minmax(0,1fr)}.ev,.grp.p .ev,.grp.g .ev{grid-template-columns:minmax(0,1fr)}.ring{width:150px}.ring .val b{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.ev li,.mg.done .ring{animation:none}.ring .fg{transition:none}}
 </style>
 <section class="mg band" id="match">
   <div class="wrap">
     <div class="panel">
       <div>
-        <span class="kick2">Rollerne byttet om</span>
-        <h2>Rekruttér mig på 30 sekunder</h2>
-        <p class="sub">Vælg de tre ting, der betyder mest for jer i stillingen, og se, hvor jeg har vist det i praksis.</p>
-        <div class="chips4" role="group" aria-label="Vælg op til tre behov">
-          <button type="button" aria-pressed="false" data-k="struktur">Struktureret rekruttering</button>
-          <button type="button" aria-pressed="false" data-k="onboarding">En god onboarding</button>
-          <button type="button" aria-pressed="false" data-k="mangfold">Mangfoldighed</button>
-          <button type="button" aria-pressed="false" data-k="data">Data og evaluering</button>
-          <button type="button" aria-pressed="false" data-k="ledelse">Sparring med ledere</button>
-          <button type="button" aria-pressed="false" data-k="kandidat">En god kandidatoplevelse</button>
-          <button type="button" aria-pressed="false" data-k="overblik">Overblik og koordinering</button>
-          <button type="button" aria-pressed="false" data-k="gdpr">Ordentlighed og GDPR</button>
+        <span class="kick2">Prøv selv på 30 sekunder</span>
+        <h2>Match mig med jeres jobopslag</h2>
+        <p class="sub">Indsæt eller upload opslaget. Siden finder de kompetencer, I efterspørger, og viser ærligt, hvor jeg har erfaring, og hvor jeg ikke har.</p>
+        <div class="drop" id="m-drop">
+          <textarea id="m-txt" placeholder="Indsæt teksten fra jobopslaget her" aria-label="Jobopslag"></textarea>
+          <div class="dropmsg" aria-hidden="true">Slip filen her</div>
         </div>
+        <div class="mrow2">
+          <button class="btn d" id="m-go" type="button">Find match</button>
+          <label class="btn o"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>Upload fil<input id="m-file" type="file" accept=".txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label>
+          <button class="lnk" id="m-ex" type="button">Prøv med et eksempel</button>
+        </div>
+        <p class="mstat" id="m-stat" aria-live="polite"></p>
+        <p class="priv"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Opslaget læses kun i din browser og bliver hverken gemt eller sendt.</p>
       </div>
       <div class="meter">
-        <div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="mgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13706a"/><stop offset="1" stop-color="#86d2c4"/></linearGradient></defs><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" cx="110" cy="110" r="96"/></svg><div class="val"><b id="m-n">0/3</b><span id="m-l">valgt</span></div></div>
-        <p id="m-msg" aria-live="polite">Vælg et behov for at starte.</p>
+        <div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="mgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accs)"/><stop offset="1" style="stop-color:var(--mint)"/></linearGradient></defs><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" cx="110" cy="110" r="96"/></svg><div class="val"><b id="m-n">0%</b><span id="m-l">match</span></div></div>
+        <p id="m-msg">Resultatet vises her.</p>
         <div class="cta" id="m-cta" hidden><a class="btn d" href="#kontakt">Lad os tage en snak</a><a class="btn o dl" href="Stine_Noergaard_Andersen_CV.pdf" download data-fra="match">Download CV</a></div>
       </div>
     </div>
-    <ul class="ev" id="m-ev"></ul>
+    <div class="res" id="m-res" hidden></div>
   </div>
 </section>
 <script>
 {
-  const D = {
-    struktur: ['Struktureret rekruttering', 'Jeg har skrevet stillingsopslag til frivillige i Dansk Røde Kors og jobopslag og employer branding-indhold hos AskCody. Jeg arbejder med faste kriterier og de samme spørgsmål til alle.', '#cases', 'Se casen'],
-    onboarding: ['En god onboarding', 'Hos AskCody gav jeg onboardingen en tydeligere struktur, teamspecifik introduktion, fokus på kultur og fællesskab og faste opfølgningssamtaler.', '#cases', 'Se casen'],
-    mangfold: ['Mangfoldighed', 'Inklusion er en af mine topstyrker i min TalentX-profil. Jeg arbejder for et neutralt sprog i opslag og et bredt kandidatfelt.', '#om', 'Læs om mig'],
-    data: ['Data og evaluering', 'Med min metodespecialisering i Social Data Science kan jeg måle, om forløbene virker, fx med regression og tekstanalyse i Python.', '#projekter', 'Se projekterne'],
-    ledelse: ['Sparring med ledere', 'Mit speciale viste, hvor meget tydelig ledelse og gennemsigtige rammer betyder. Projektet om 4-dages arbejdsuge gav mig indblik i, hvordan ledelse og medarbejdere oplever en forandring.', '#projekter', 'Se projekterne'],
-    kandidat: ['En god kandidatoplevelse', 'Jeg har haft daglig kontakt med mange forskellige mennesker i detailhandlen og som mødefacilitator hos Primos. Alle ansøgere skal opleve en ordentlig proces.', '#erfaring', 'Se min erfaring'],
-    overblik: ['Overblik og koordinering', 'Jeg planlagde 150-års jubilæet i Dansk Røde Kors med leverandørkontakt, prisforhandling og deltageradministration.', '#cases', 'Se casen'],
-    gdpr: ['Ordentlighed og GDPR', 'Hos AskCody opdaterede jeg medarbejderhåndbogen og bidrog til GDPR- og compliancearbejdet.', '#erfaring', 'Se min erfaring']
-  };
-  const sec = document.getElementById('match'), btns = [...sec.querySelectorAll('.chips4 button')];
-  const ev = document.getElementById('m-ev'), n = document.getElementById('m-n'), l = document.getElementById('m-l');
-  const msg = document.getElementById('m-msg'), cta = document.getElementById('m-cta'), fg = sec.querySelector('.fg');
+  const EN = (document.documentElement.lang || '').startsWith('en');
+  const L = (da, en) => EN ? en : da;
+  /* Kompetencer: status m = erfaring, p = delvist, g = ikke endnu. Nøgleord på dansk og engelsk. */
+  const C = [
+    { s: 'm', h: '#cases', l: ['Rekruttering', 'Recruitment'], k: ['rekrutter', 'jobopslag', 'stillingsopslag', 'ansættelsesforløb', 'ansættelsesproces', 'ansættelsessamtal', 'kandidaten', 'kandidater', 'kandidatfelt', 'kandidatoplevelse', 'udvælg', 'screening', 'recruit', 'hiring', 'candidate', 'job ad', 'job posting', 'talent acquisition', 'vacanc'],
+      e: ['Skrev jobopslag og employer branding-indhold hos AskCody og stillingsopslag til frivillige i Dansk Røde Kors.', 'Wrote job ads and employer branding content at AskCody and recruitment ads for volunteers at the Danish Red Cross.'] },
+    { s: 'm', h: '#cases', l: ['Onboarding', 'Onboarding'], k: ['onboarding', 'introduktion', 'introforløb', 'introprogram', 'modtagelse af nye', 'nye medarbejdere', 'nye kolleger', 'induction', 'new hires', 'new employees', 'new colleagues'],
+      e: ['Forbedrede AskCodys onboarding med tydeligere struktur, teamspecifik introduktion, fokus på kultur og fællesskab og faste opfølgningssamtaler.', 'Improved AskCody’s onboarding with a clearer structure, team-specific introductions, a focus on culture and community, and regular follow-up conversations.'] },
+    { s: 'm', h: '#cases', l: ['Employer branding', 'Employer branding'], k: ['employer brand', 'arbejdsgiverbrand', 'karriereside', 'tiltrækning', 'tiltrække', 'sociale medier', 'linkedin', 'careers page', 'attract'],
+      e: ['Lavede employer branding-indhold til karriereside og LinkedIn hos AskCody og deltog i praktikanttiltrækning ved UCN Matchmaking.', 'Created employer branding content for the careers page and LinkedIn at AskCody and took part in intern recruitment at UCN Matchmaking.'] },
+    { s: 'm', h: '#projekter', l: ['Data og evaluering', 'Data and evaluation'], k: ['data', 'analyse', 'analyser', 'analytisk', 'evaluer', 'måling', 'målinger', 'kpi', 'statistik', 'rapportering', 'dashboard', 'nøgletal', 'analys', 'analyt', 'evaluat', 'metric', 'measur', 'reporting'],
+      e: ['Metodespecialisering i Social Data Science med regression, klyngeanalyse og tekstanalyse i Python.', 'Specialisation in Social Data Science with regression, cluster analysis and text analysis in Python.'] },
+    { s: 'm', h: '#projekter', l: ['Trivsel og fastholdelse', 'Well-being and retention'], k: ['trivsel', 'fastholdelse', 'fastholde', 'engagement', 'motivation', 'medarbejdertilfredshed', 'medarbejderoplevelse', 'well-being', 'wellbeing', 'retention', 'employee experience'],
+      e: ['Specialet undersøgte trivsel, tillid og fællesskab i hybridarbejde, og jeg har et kursus i psykisk førstehjælp.', 'My thesis examined well-being, trust and community in hybrid work, and I have a course in mental health first aid.'] },
+    { s: 'm', h: '#projekter', l: ['Kultur og forandring', 'Culture and change'], k: ['organisationsudvikling', 'organisatorisk', 'forandring', 'hr-udvikling', 'kultur', 'change management', 'organisational', 'organizational', 'culture', 'transformation'],
+      e: ['Speciale om kultur, tillid og organisatorisk retfærdighed og et projekt om indførelse og tilbagerulning af en 4-dages arbejdsuge.', 'Thesis on culture, trust and organisational justice, and a project on introducing and rolling back a four-day working week.'] },
+    { s: 'm', h: '#erfaring', l: ['HR-administration og GDPR', 'HR administration and GDPR'], k: ['gdpr', 'persondata', 'databeskyttelse', 'compliance', 'hr-administration', 'administration', 'administrativ', 'personalehåndbog', 'medarbejderhåndbog', 'retningslinjer', 'dokumentation', 'skabelon', 'handbook', 'data protection', 'administrative'],
+      e: ['Opdaterede medarbejderhåndbogen og bidrog til GDPR- og compliancearbejdet hos AskCody.', 'Updated the employee handbook and contributed to GDPR and compliance work at AskCody.'] },
+    { s: 'm', h: '#cases', l: ['Koordinering og overblik', 'Coordination and overview'], k: ['koordiner', 'planlæg', 'projektstyring', 'arrangement', 'overblik', 'struktur', 'organisere', 'organiseret', 'coordinat', 'planning', 'project management', 'organised', 'organized', 'structured'],
+      e: ['Planlagde 150-års jubilæet i Dansk Røde Kors med leverandørkontakt, prisforhandling og deltageradministration.', 'Planned the Danish Red Cross 150th anniversary, including supplier contact, price negotiation and participant administration.'] },
+    { s: 'm', h: '#cases', l: ['Kommunikation', 'Communication'], k: ['kommunikation', 'kommunikere', 'formidl', 'skriftlig', 'tekster', 'content', 'communicat', 'writing', 'written'],
+      e: ['Skrev jobopslag, rekrutterings- og introduktionsmateriale og indhold til LinkedIn.', 'Wrote job ads, recruitment and induction material, and content for LinkedIn.'] },
+    { s: 'm', h: '#erfaring', l: ['Samarbejde og service', 'Collaboration and service'], k: ['samarbejd', 'relation', 'service', 'dialog', 'interessent', 'tværgående', 'tværfaglig', 'stakeholder', 'collaborat', 'cooperat', 'teamwork'],
+      e: ['Samarbejdede med interne og eksterne aktører i Dansk Røde Kors og har haft daglig kontakt med mange forskellige mennesker i detailhandlen og hos Primos.', 'Worked with internal and external partners at the Danish Red Cross and have had daily contact with many different people in retail and at Primos.'] },
+    { s: 'm', h: '#om', l: ['Mangfoldighed og inklusion', 'Diversity and inclusion'], k: ['mangfold', 'diversitet', 'inklusion', 'inkluderende', 'ligestilling', 'ligebehandling', 'divers', 'inclusi', 'equal opportunit', 'equality'],
+      e: ['Inklusion er en af mine topstyrker i min TalentX-profil, og jeg arbejder for neutralt sprog i opslag og et bredt kandidatfelt.', 'Inclusion is one of my top strengths in my TalentX profile, and I work for neutral language in job ads and a broad field of candidates.'] },
+    { s: 'm', h: '#projekter', l: ['Interviews og kvalitative metoder', 'Interviews and qualitative methods'], k: ['interview', 'kvalitativ', 'fokusgruppe', 'undersøgelse', 'qualitative', 'focus group'],
+      e: ['Gennemførte semistrukturerede interviews i specialet og i projektet om 4-dages arbejdsuge.', 'Conducted semi-structured interviews in my thesis and in the four-day working week project.'] },
+    { s: 'm', h: '#uddannelse', l: ['Relevant uddannelse', 'Relevant education'], k: ['akademisk', 'kandidatuddannelse', 'samfundsvidenskab', 'sociolog', 'relevant uddannelse', 'videregående uddannelse', 'universitetsuddannelse', 'cand.', 'degree', 'university', 'social science', 'academic'],
+      e: ['Cand.scient.soc. i sociologi fra Aalborg Universitet med HRM og organisationssociologi.', 'MSc in Sociology from Aalborg University with HRM and organisational sociology.'] },
+    { s: 'm', h: '#uddannelse', l: ['IT-værktøjer', 'IT tools'], k: ['office', 'excel', 'powerpoint', 'sharepoint', 'hubspot', 'canva', 'python', 'it-værktøj', 'it-system', 'microsoft', 'digital'],
+      e: ['Microsoft Office, SharePoint, HubSpot, Canva og Python.', 'Microsoft Office, SharePoint, HubSpot, Canva and Python.'] },
+    { s: 'm', h: '#uddannelse', l: ['Kørekort', 'Driving licence'], k: ['kørekort', 'driving licen', 'driver’s licen', 'driver\'s licen', 'drivers licen'],
+      e: ['Kørekort B og egen bil.', 'Category B driving licence and own car.'] },
+    { s: 'm', h: '#uddannelse', l: ['Engelsk', 'English'], k: ['engelsk', 'english'],
+      e: ['Flydende engelsk.', 'Fluent English.'] },
+    { s: 'p', h: '#erfaring', l: ['Flere års erfaring', 'Several years of experience'], r: /\d+\s*(?:[-–]|til)?\s*\d*\s*års?\s+(?:relevant\s+)?erfaring|\d+\+?\s*years?\s+of\s+(?:relevant\s+)?experience/,
+      e: ['Jeg er nyuddannet med to HR-praktikker og et job som mødefacilitator.', 'I am a recent graduate with two HR internships and a job as a meeting facilitator.'] },
+    { s: 'p', h: '#projekter', l: ['Arbejdsmiljø', 'Work environment'], k: ['arbejdsmiljø', 'apv', 'work environment', 'occupational health'],
+      e: ['Viden om trivsel fra specialet og et kursus i psykisk førstehjælp, men ikke formelt arbejdsmiljøarbejde.', 'Knowledge of well-being from my thesis and a course in mental health first aid, but no formal work environment role.'] },
+    { s: 'p', h: '#uddannelse', l: ['HR- og rekrutteringssystemer', 'HR and recruitment systems'], k: ['sap', 'emply', 'hr manager', 'silkeroad', 'workday', 'visma', 'successfactors', 'hr-system', 'rekrutteringssystem', 'ats', 'applicant tracking'],
+      e: ['Har ikke brugt netop det system, men er hurtig til nye værktøjer som HubSpot, SharePoint og Python.', 'Have not used that specific system, but pick up new tools quickly, such as HubSpot, SharePoint and Python.'] },
+    { s: 'g', h: '#kontakt', l: ['Lønadministration', 'Payroll'], k: ['lønadministration', 'lønbehandling', 'lønkørsel', 'lønsystem', 'payroll'],
+      e: ['Det har jeg ikke erfaring med endnu.', 'I do not have experience with this yet.'] },
+    { s: 'g', h: '#kontakt', l: ['Ansættelsesret', 'Employment law'], k: ['ansættelsesret', 'arbejdsret', 'juridisk', 'ferielov', 'funktionærlov', 'employment law', 'labour law', 'labor law'],
+      e: ['Det har jeg ikke arbejdet med endnu.', 'I have not worked with this yet.'] },
+    { s: 'g', h: '#kontakt', l: ['Personaleledelse', 'People management'], k: ['personaleansvar', 'personaleledelse', 'ledelseserfaring', 'ledelsesansvar', 'lederansvar', 'people manag', 'line manag', 'management experience'],
+      e: ['Jeg har ikke haft personaleansvar.', 'I have not had line management responsibility.'] },
+    { s: 'g', h: '#kontakt', l: ['Erfaring fra den offentlige sektor', 'Public sector experience'], k: ['offentlig forvaltning', 'offentlig sektor', 'offentlig organisation', 'offentlige organisation', 'erfaring fra det offentlige', 'erfaring fra den offentlige', 'statslig forvaltning', 'kommunal forvaltning', 'public sector', 'public administration'],
+      e: ['Jeg har ikke arbejdet i den offentlige sektor endnu.', 'I have not worked in the public sector yet.'] }
+  ];
+  const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  C.forEach(c => { if (c.k) c.rx = new RegExp('(?<![a-zæøå0-9])(' + c.k.map(w => esc(w) + (['sap', 'ats', 'apv'].includes(w) ? '(?![a-zæøå])' : '')).join('|') + ')[a-zæøå-]*', 'gi'); else c.rx = new RegExp(c.r.source, 'gi'); });
+  const EX = L('Vi søger en HR-konsulent til rekruttering og onboarding. Du skal skrive jobopslag, koordinere ansættelsesforløb og udvikle vores introduktionsprogram for nye medarbejdere. Du har en relevant akademisk uddannelse, er struktureret og god til at samarbejde på tværs af organisationen. Erfaring med dataanalyse og evaluering er en fordel, og du har kendskab til GDPR. Har du erfaring med lønadministration og et HR-system som SAP, er det et plus. Du har kørekort B. (Eksempel)',
+    'We are looking for an HR consultant for recruitment and onboarding. You will write job ads, coordinate hiring processes and develop our induction programme for new employees. You hold a relevant academic degree, are structured and good at collaborating across the organisation. Experience with data analysis and evaluation is an advantage, and you know GDPR. Experience with payroll and an HR system such as SAP is a plus. You hold a driving licence. (Example)');
+  const sec = document.getElementById('match'), txt = document.getElementById('m-txt'), res = document.getElementById('m-res');
+  const fg = sec.querySelector('.fg'), nEl = document.getElementById('m-n'), lEl = document.getElementById('m-l'), msg = document.getElementById('m-msg'), cta = document.getElementById('m-cta'), stat = document.getElementById('m-stat');
   const tr = (a, b) => { try { if (window.umami) umami.track(a, b); } catch (e) {} };
-  const picked = []; let doneOnce = false;
-  const msgs = ['Vælg et behov for at starte.', 'Godt valg. Vælg to mere.', 'Ét valg tilbage.', 'Alle tre behov er dækket af konkret erfaring. Skal vi tage en snak?'];
-  const render = () => {
-    const k = picked.length;
-    fg.style.strokeDashoffset = 603 * (1 - k / 3);
-    n.textContent = k === 3 ? 'Match' : k + '/3';
-    l.textContent = k === 3 ? '3 af 3 behov' : 'valgt';
-    msg.textContent = msgs[k];
-    cta.hidden = k < 3;
-    sec.classList.toggle('done', k === 3);
-    btns.forEach(b => { const on = picked.includes(b.dataset.k); b.setAttribute('aria-pressed', on); b.disabled = !on && k >= 3; });
-    ev.innerHTML = '';
-    picked.forEach(key => {
-      const [t, txt, href, lnk] = D[key];
-      const li = document.createElement('li');
-      li.innerHTML = '<span class="tg">Det har jeg vist</span><b></b><p></p><a></a>';
-      li.querySelector('b').textContent = t; li.querySelector('p').textContent = txt;
-      const a = li.querySelector('a'); a.href = href; a.textContent = lnk + ' →';
-      ev.appendChild(li);
-    });
+  let source = L('indsat', 'pasted');
+  const card = (c, words, i) => {
+    const li = document.createElement('li'); li.style.setProperty('--k', i);
+    li.innerHTML = '<b></b>' + (words.length ? '<div class="kw"></div>' : '') + '<p></p>' + (c.s === 'm' ? '<a></a>' : '');
+    li.querySelector('b').textContent = L(...c.l); li.querySelector('p').textContent = L(...c.e);
+    if (words.length) { const kw = li.querySelector('.kw'); words.slice(0, 4).forEach(w => { const m = document.createElement('mark'); m.textContent = w; kw.appendChild(m); }); }
+    if (c.s === 'm') { const a = li.querySelector('a'); a.href = c.h; a.textContent = L('Se mere', 'See more') + ' →'; }
+    return li;
   };
-  btns.forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.k, i = picked.indexOf(k);
-    if (i > -1) picked.splice(i, 1);
-    else if (picked.length < 3) { picked.push(k); tr('Match-valg', { behov: D[k][0] }); }
-    render();
-    if (picked.length === 3 && !doneOnce) { doneOnce = true; tr('Match fuldført', { valg: picked.map(x => D[x][0]).join(', ') }); }
-  }));
-  render();
+  const run = () => {
+    const t = (txt.value || '').toLowerCase();
+    if (t.trim().length < 40) { stat.textContent = L('Indsæt lidt mere af opslaget, så jeg har noget at matche på.', 'Paste a bit more of the job ad so there is something to match.'); return; }
+    stat.textContent = '';
+    const found = C.map(c => { const words = [...new Set((t.match(c.rx) || []).map(w => w.trim()))]; return words.length ? { c, words } : null; }).filter(Boolean);
+    res.innerHTML = '';
+    if (!found.length) {
+      res.hidden = true; fg.style.strokeDashoffset = 603; nEl.textContent = '0%'; cta.hidden = true; sec.classList.remove('done');
+      msg.textContent = L('Jeg fandt ingen kendte kompetencer i teksten. Prøv med hele opslaget.', 'I found no known skills in the text. Try the full job ad.'); return;
+    }
+    const groups = { m: [], p: [], g: [] }; found.forEach(f => groups[f.c.s].push(f));
+    const total = found.length, score = (groups.m.length + .5 * groups.p.length) / total, pct = Math.round(score * 100);
+    fg.style.strokeDashoffset = 603 * (1 - score); nEl.textContent = pct + '%'; lEl.textContent = 'match';
+    msg.textContent = L(`Jeres opslag efterspørger ${total} ting. Jeg har erfaring med ${groups.m.length}` + (groups.p.length ? `, delvist med ${groups.p.length}` : '') + (groups.g.length ? `, og ${groups.g.length} har jeg ikke endnu.` : '.'),
+      `Your ad asks for ${total} things. I have experience with ${groups.m.length}` + (groups.p.length ? `, partly with ${groups.p.length}` : '') + (groups.g.length ? `, and ${groups.g.length} I do not have yet.` : '.'));
+    const meta = { m: [L('Det har jeg erfaring med', 'Where I have experience'), '✓'], p: [L('Delvist', 'Partly'), '½'], g: [L('Ikke i mit CV endnu', 'Not in my CV yet'), '\u25cb'] };
+    ['m', 'p', 'g'].forEach(s => {
+      if (!groups[s].length) return;
+      const g = document.createElement('div'); g.className = 'grp ' + s;
+      g.innerHTML = '<h3><i aria-hidden="true"></i><span></span><small></small></h3><ul class="ev"></ul>';
+      g.querySelector('i').textContent = meta[s][1]; g.querySelector('span').textContent = meta[s][0]; g.querySelector('small').textContent = '(' + groups[s].length + ')';
+      const ul = g.querySelector('ul'); groups[s].forEach((f, i) => ul.appendChild(card(f.c, f.words, i)));
+      res.appendChild(g);
+    });
+    const n = document.createElement('p'); n.className = 'note';
+    n.textContent = L('Matchet bygger på nøgleord i opslaget og kan overse noget. Spørg mig endelig direkte.', 'The match is based on keywords in the ad and may miss things. Feel free to ask me directly.');
+    res.appendChild(n);
+    res.hidden = false; cta.hidden = false; sec.classList.add('done');
+    tr('Matchede jobopslag', { match: pct + '%', fundet: total, kilde: source });
+    source = L('indsat', 'pasted');
+  };
+  document.getElementById('m-go').addEventListener('click', run);
+  document.getElementById('m-ex').addEventListener('click', () => { txt.value = EX; source = L('eksempel', 'example'); run(); });
+  let deb; txt.addEventListener('input', () => { clearTimeout(deb); if (txt.value.trim().length > 200) deb = setTimeout(run, 700); });
+  /* Filer: tekst, PDF og Word læses lokalt */
+  const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const readFile = async f => {
+    const name = (f.name || '').toLowerCase();
+    stat.textContent = L('Læser filen …', 'Reading the file …');
+    try {
+      let text = '';
+      if (name.endsWith('.pdf') || f.type === 'application/pdf') {
+        const pdfjs = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+        const doc = await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise;
+        for (let i = 1; i <= Math.min(doc.numPages, 10); i++) { const c = await (await doc.getPage(i)).getTextContent(); text += c.items.map(x => x.str).join(' ') + '\n'; }
+      } else if (name.endsWith('.docx')) {
+        if (!window.mammoth) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');
+        text = (await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value;
+      } else text = await f.text();
+      txt.value = text.replace(/\s+\n/g, '\n').trim(); source = L('fil', 'file'); stat.textContent = ''; run();
+    } catch (e) { stat.textContent = L('Filen kunne ikke læses. Indsæt teksten i stedet.', 'The file could not be read. Paste the text instead.'); }
+  };
+  document.getElementById('m-file').addEventListener('change', e => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; });
+  const drop = document.getElementById('m-drop');
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
 }
 </script>
 
@@ -314,7 +472,7 @@ nav .links a.on{background:var(--mint);color:#0b2a2e;box-shadow:none}
 .om p.body{margin-top:18px;max-width:60ch}
 .om p.body+p.body{margin-top:12px}
 .tnote{margin-top:14px;font-size:14px;color:var(--mut)}
-blockquote{margin:0;padding:clamp(24px,3vw,36px);background:var(--pet);color:#eaf4f2;border-radius:24px;font-size:clamp(21px,2.3vw,27px);line-height:1.35;font-weight:500;letter-spacing:-.01em;position:relative}
+blockquote{margin:0;padding:clamp(24px,3vw,36px);background:var(--pet);color:var(--od1);border-radius:24px;font-size:clamp(21px,2.3vw,27px);line-height:1.35;font-weight:500;letter-spacing:-.01em;position:relative}
 blockquote::before{content:"“";position:absolute;top:-30px;left:20px;font-size:110px;line-height:1;color:var(--mint)}
 blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;color:var(--mint);font-weight:500}
 .traits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}
@@ -376,13 +534,13 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 .case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(32px,4vw,56px)}
 .case.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
 .case.rev .cvis{order:2}
-.cvis{border-radius:24px;overflow:hidden;background:var(--pet);color:#eaf4f2;min-height:100%}
+.cvis{border-radius:24px;overflow:hidden;background:var(--pet);color:var(--od1);min-height:100%}
 .cvis img{width:100%;height:100%;max-height:560px;object-fit:cover;object-position:50% 20%}
-.cvis figcaption{padding:12px 18px;font-size:14px;color:#9fbdb9;background:var(--pet2)}
-.flow{padding:clamp(24px,3vw,36px);display:grid;gap:12px;height:100%;align-content:center;background:radial-gradient(120% 90% at 85% 10%,#16474d 0%,var(--pet) 60%,var(--pet2) 100%)}
+.cvis figcaption{padding:12px 18px;font-size:14px;color:var(--od4);background:var(--pet2)}
+.flow{padding:clamp(24px,3vw,36px);display:grid;gap:12px;height:100%;align-content:center;background:radial-gradient(120% 90% at 85% 10%,var(--pet3) 0%,var(--pet) 60%,var(--pet2) 100%)}
 .flow .fl{font-size:14px;font-weight:600;color:var(--mint);margin-bottom:6px}
-.flow div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(134,210,196,.25);font-weight:500}
-.flow div b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#0b2a2e;font-size:15px}
+.flow div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--mint) 25%,transparent);font-weight:500}
+.flow div b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--pet2);font-size:15px}
 .ct .meta{display:inline-block;font-size:14px;font-weight:600;color:var(--acc);background:var(--tint);padding:4px 12px;border-radius:999px}
 .ct h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.015em;margin-top:12px}
 .ct p{margin-top:10px;max-width:60ch}
@@ -562,19 +720,19 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 .proj{background:var(--tint)}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
 .pgrid li{background:var(--card);border-radius:22px;padding:clamp(22px,2.4vw,30px);box-shadow:0 1px 0 var(--line)}
-.pgrid li.big{grid-column:1/-1;background:var(--pet);color:#eaf4f2}
+.pgrid li.big{grid-column:1/-1;background:var(--pet);color:var(--od1)}
 .pgrid .ptag{display:inline-block;font-size:13.5px;font-weight:600;color:var(--acc);background:var(--tint);padding:4px 12px;border-radius:999px}
-.pgrid li.big .ptag{background:rgba(134,210,196,.15);color:var(--mint)}
+.pgrid li.big .ptag{background:color-mix(in srgb,var(--mint) 15%,transparent);color:var(--mint)}
 .pgrid h3{font-size:clamp(19px,2vw,22px);line-height:1.25;margin-top:12px;letter-spacing:-.01em}
 .pgrid p{margin-top:8px;font-size:16px}
-.pgrid li.big p{color:#d6e6e3;max-width:80ch}
+.pgrid li.big p{color:var(--od2);max-width:80ch}
 .pgrid .find{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
-.pgrid li.big .find{border-color:rgba(134,210,196,.25)}
+.pgrid li.big .find{border-color:color-mix(in srgb,var(--mint) 25%,transparent)}
 .pgrid .find b{color:var(--acc)}
 .pgrid li.big .find b{color:var(--mint)}
 .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chips2 span{font-size:13.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
-.pgrid li.big .chips2 span{border-color:rgba(134,210,196,.3);color:#cfe3e0}
+.pgrid li.big .chips2 span{border-color:color-mix(in srgb,var(--mint) 30%,transparent);color:var(--od2)}
 @media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="proj band" id="projekter">
@@ -596,21 +754,21 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 
 <div id="v-arbejde" hidden>
 <style>
-.work{background:radial-gradient(120% 90% at 85% 10%,#16474d 0%,var(--pet) 55%,var(--pet2) 100%);color:#eef5f4;overflow:hidden}
+.work{background:radial-gradient(120% 90% at 85% 10%,var(--pet3) 0%,var(--pet) 55%,var(--pet2) 100%);color:var(--od1);overflow:hidden}
 .work .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
 .work h1{font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.03em;color:#fff}
-.work .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.5;margin-top:18px;color:#d6e6e3;max-width:56ch}
+.work .lede{font-size:clamp(18px,1.9vw,21px);line-height:1.5;margin-top:18px;color:var(--od2);max-width:56ch}
 .rings{position:relative;aspect-ratio:1;width:100%;max-width:440px;justify-self:center}
 .rings i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
-.rings .r1{width:100%;height:100%;border:1.5px solid rgba(134,210,196,.45);background:radial-gradient(circle,rgba(134,210,196,.05),rgba(134,210,196,.14))}
-.rings .r2{width:66%;height:66%;border:1.5px solid rgba(134,210,196,.6);background:rgba(11,42,46,.55)}
-.rings .r3{width:32%;height:32%;background:var(--mint);box-shadow:0 0 0 10px rgba(134,210,196,.15)}
+.rings .r1{width:100%;height:100%;border:1.5px solid color-mix(in srgb,var(--mint) 45%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--mint) 5%,transparent),color-mix(in srgb,var(--mint) 14%,transparent))}
+.rings .r2{width:66%;height:66%;border:1.5px solid color-mix(in srgb,var(--mint) 60%,transparent);background:color-mix(in srgb,var(--pet2) 55%,transparent)}
+.rings .r3{width:32%;height:32%;background:var(--mint);box-shadow:0 0 0 10px color-mix(in srgb,var(--mint) 15%,transparent)}
 .rings b{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;font-weight:600;white-space:nowrap;padding:5px 12px;border-radius:999px}
-.rings .l1{top:3%;background:#0b2a2e;color:var(--mint);border:1px solid rgba(134,210,196,.4)}
-.rings .l2{top:20%;background:#0b2a2e;color:#fff;border:1px solid rgba(134,210,196,.4)}
-.rings .l3{top:50%;transform:translate(-50%,-50%);color:#0b2a2e;font-size:16px}
+.rings .l1{top:3%;background:var(--pet2);color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 40%,transparent)}
+.rings .l2{top:20%;background:var(--pet2);color:#fff;border:1px solid color-mix(in srgb,var(--mint) 40%,transparent)}
+.rings .l3{top:50%;transform:translate(-50%,-50%);color:var(--pet2);font-size:16px}
 .rings u{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;text-decoration:none}
-.work .cap{margin-top:16px;color:#9fbdb9;font-size:15px;text-align:center}
+.work .cap{margin-top:16px;color:var(--od4);font-size:15px;text-align:center}
 
 /* Rejsen fra behov til de første 90 dage */
 .phases{display:grid;grid-template-columns:4fr 2fr;gap:14px;margin-top:clamp(28px,4vw,44px)}
@@ -621,7 +779,7 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 .journey li{position:relative;display:flex;flex-direction:column}
 .journey li::before{content:"";position:absolute;top:27px;left:28px;right:-14px;height:2px;background:var(--line)}
 .journey li:last-child::before{display:none}
-.journey .dot{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#13706a;color:#fff;border:4px solid var(--bg);margin-bottom:14px}
+.journey .dot{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accs);color:#fff;border:4px solid var(--bg);margin-bottom:14px}
 .journey li.on .dot{background:var(--pet);color:var(--mint)}
 .journey .dot svg{width:22px;height:22px}
 .journey .ph{display:none}
@@ -645,10 +803,10 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 /* Onboarding i fire trin */
 .stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:clamp(320px,34vw,400px);margin-top:clamp(28px,4vw,44px)}
 .st{height:var(--h);border-radius:20px 20px 8px 8px;padding:clamp(16px,1.8vw,22px);color:#fff;display:flex;flex-direction:column}
-.st b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);color:#0b2a2e;font-size:15px;margin-bottom:12px}
+.st b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--pet2);font-size:15px;margin-bottom:12px}
 .st h3{font-size:clamp(18px,1.8vw,21px);line-height:1.2;color:#fff}
-.st p{margin-top:6px;font-size:15px;color:#dcebe8}
-.st1{background:#2a7a70}.st2{background:#1d6a61}.st3{background:#155650}.st4{background:var(--pet)}
+.st p{margin-top:6px;font-size:15px;color:var(--od2)}
+.st1{background:var(--accs)}.st2{background:color-mix(in srgb,var(--accs) 62%,var(--pet))}.st3{background:color-mix(in srgb,var(--accs) 30%,var(--pet))}.st4{background:var(--pet)}
 .axis{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--mut)}
 .axis i{flex:1;height:2px;background:var(--line);position:relative}
 .axis i::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--line);border-right:0}
@@ -656,9 +814,9 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
 /* Opfølgning */
 .fo{background:var(--tint)}
 .mtl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;margin-top:clamp(32px,4vw,48px)}
-.mtl::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,#13706a,var(--mint))}
+.mtl::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accs),var(--mint))}
 .mtl li{position:relative;padding-top:36px}
-.mtl li::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--card);border:4px solid #13706a;box-sizing:border-box}
+.mtl li::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--card);border:4px solid var(--accs);box-sizing:border-box}
 .mtl b{display:block;font-size:19px}
 .mtl span{display:block;margin-top:4px;font-size:15.5px;color:var(--mut)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3.5vw,40px)}
@@ -686,7 +844,7 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
   .st{height:auto;width:var(--m);border-radius:8px 20px 20px 8px}
   .axis{display:none}
   .mtl{grid-template-columns:minmax(0,1fr);gap:20px}
-  .mtl::before{left:9px;right:auto;top:6px;bottom:6px;width:3px;height:auto;background:linear-gradient(180deg,#13706a,var(--mint))}
+  .mtl::before{left:9px;right:auto;top:6px;bottom:6px;width:3px;height:auto;background:linear-gradient(180deg,var(--accs),var(--mint))}
   .mtl li{padding-top:0;padding-left:38px}
 }
 </style>
@@ -768,24 +926,24 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;c
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.8 7.2L3 20l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg></i><span><b>Samtalerne viser hvorfor</b><p>Samtaler giver forklaringen bag tallene og idéerne til at gøre det bedre.</p></span></div>
     </div>
     <div class="chips3"><span>Kandidaternes oplevelse</span><span>Nye kollegers trivsel</span><span>Fastholdelse</span><span>Lederens vurdering</span></div>
-    <div class="back"><a class="btn d" href="#om">Tilbage til profilen</a></div>
+    <div class="back"><a class="btn d" href="#top">Tilbage til profilen</a></div>
   </div>
 </section>
 </div>
 
 <style>
-.kontakt{background:radial-gradient(100% 120% at 0% 100%,#16474d 0%,var(--pet) 55%,var(--pet2) 100%);color:#eef5f4}
+.kontakt{background:radial-gradient(100% 120% at 0% 100%,var(--pet3) 0%,var(--pet) 55%,var(--pet2) 100%);color:var(--od1)}
 .kontakt h2{color:#fff;max-width:20ch}
-.kontakt .sub{color:#b9d1ce}
+.kontakt .sub{color:var(--od3)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.cards li{padding:22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(134,210,196,.22)}
+.cards li{padding:22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--mint) 22%,transparent)}
 .cards .l{color:var(--mint);font-size:14px;font-weight:600}
 .cards a{display:block;margin-top:4px;font-size:clamp(16px,1.6vw,19px);font-weight:600;color:#fff;text-decoration:none;overflow-wrap:break-word}
 .cards p{margin-top:4px;font-size:clamp(17px,1.8vw,20px);font-weight:600;color:#fff}
-.copy{margin-top:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(134,210,196,.45);background:transparent;color:#eaf4f2;font:600 15px/1 "DM Sans",sans-serif;cursor:pointer}
-.copy:hover{background:rgba(134,210,196,.12)}
+.copy{margin-top:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--mint) 45%,transparent);background:transparent;color:var(--od1);font:600 15px/1 "DM Sans",sans-serif;cursor:pointer}
+.copy:hover{background:color-mix(in srgb,var(--mint) 12%,transparent)}
 .kdl{margin-top:24px}
-footer{background:var(--pet2);color:#8fb0ac;font-size:14px;text-align:center;padding:22px 16px}
+footer{background:var(--pet2);color:var(--od4);font-size:14px;text-align:center;padding:22px 16px}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="kontakt band" id="kontakt">
@@ -818,9 +976,10 @@ footer{background:var(--pet2);color:#8fb0ac;font-size:14px;text-align:center;pad
       tabLink.classList.toggle('on', work);
       if (work) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
       const el = h && document.getElementById(h);
-      if (el) el.scrollIntoView({ behavior: switching ? 'instant' : 'smooth' }); else if (!h) window.scrollTo({ top: 0, behavior: 'instant' });
+      if (switching && (!h || h === 'top')) window.scrollTo({ top: 0, behavior: 'instant' });
+      else if (el) el.scrollIntoView({ behavior: switching ? 'instant' : 'smooth' }); else if (!h) window.scrollTo({ top: 0, behavior: 'instant' });
     };
-    if (switching && document.startViewTransition && !calm) document.startViewTransition(apply); else apply();
+    if (switching && document.startViewTransition && !calm) { const v = document.startViewTransition(apply); v.ready.catch(() => {}); v.finished.catch(() => {}); } else apply();
   };
   const fig = document.querySelector('.match');
   if (fig && fig.classList.contains('pre')) {
@@ -925,6 +1084,76 @@ footer{background:var(--pet2);color:#8fb0ac;font-size:14px;text-align:center;pad
       b.addEventListener('pointerleave', () => { b.style.setProperty('--bx', '0px'); b.style.setProperty('--by', '0px'); });
     });
   }
+
+  /* Farver og visning */
+  const root = document.documentElement, pop = document.getElementById('themepop'), tbtn = document.querySelector('.themebtn');
+  const save = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+  const sync = () => {
+    const th = root.dataset.theme || 'petrol', md = root.dataset.mode || 'auto';
+    pop.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === th));
+    pop.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === md));
+  };
+  const um = (n, d) => { try { if (window.umami) umami.track(n, d); } catch (e) {} };
+  const swap = fn => { if (document.startViewTransition && !calm) { const v = document.startViewTransition(fn); v.ready.catch(() => {}); v.finished.catch(() => {}); } else fn(); };
+  pop.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.theme) swap(() => { if (b.dataset.theme === 'petrol') delete root.dataset.theme; else root.dataset.theme = b.dataset.theme; save('sa-theme', b.dataset.theme === 'petrol' ? '' : b.dataset.theme); sync(); });
+    if (b.dataset.mode) swap(() => { if (b.dataset.mode === 'auto') delete root.dataset.mode; else root.dataset.mode = b.dataset.mode; save('sa-mode', b.dataset.mode === 'auto' ? '' : b.dataset.mode); sync(); });
+    um('Skiftede farver', { valg: b.dataset.theme || b.dataset.mode });
+  });
+  const openPop = o => { pop.hidden = !o; tbtn.setAttribute('aria-expanded', o); };
+  tbtn.addEventListener('click', e => { e.stopPropagation(); openPop(pop.hidden); });
+  document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) openPop(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { openPop(false); tbtn.focus(); } });
+  sync();
+  /* Sprogknap tager placeringen med */
+  document.querySelectorAll('.lang a[data-lang]').forEach(a => a.addEventListener('click', () => { a.href = a.getAttribute('href').split('#')[0] + location.hash; um('Skiftede sprog', { til: a.dataset.lang }); }));
+
+  /* Fremdrift i siden med klikbare afsnit */
+  const RAIL = {
+    profil: [['match', 'Match med opslag'], ['om', 'Om mig'], ['cases', 'Cases'], ['erfaring', 'Erfaring'], ['kompetencer', 'Kompetencer'], ['projekter', 'Projekter'], ['kontakt', 'Kontakt']],
+    arbejde: [['a-rejse', 'Fra behov til start'], ['a-principper', 'Principper'], ['a-onboarding', 'Onboarding'], ['a-opfoelgning', 'Opfølgning'], ['kontakt', 'Kontakt']]
+  };
+  const rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Hop til afsnit');
+  rail.innerHTML = '<div class="in2"><div class="track"><i class="fill"></i></div></div>'; document.body.appendChild(rail);
+  const inner = rail.querySelector('.in2'), fillEl = rail.querySelector('.fill');
+  let dots = [], curId = null, first = true;
+  const build = () => {
+    inner.querySelectorAll('a').forEach(a => a.remove());
+    const view = document.getElementById('v-arbejde').hidden ? 'profil' : 'arbejde';
+    dots = RAIL[view].map(([id, label]) => {
+      const el = document.getElementById(id); if (!el || el.offsetParent === null) return null;
+      const a = document.createElement('a'); a.href = '#' + id; a.setAttribute('aria-label', label); a.innerHTML = '<span></span>'; a.firstChild.textContent = label;
+      a.addEventListener('click', e => { e.preventDefault(); el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); um('Brugte sidebjælken', { afsnit: label }); });
+      inner.appendChild(a); return { id, el, a };
+    }).filter(Boolean);
+    place(); update(); first = true;
+  };
+  const navH = () => (getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0);
+  const place = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    dots.forEach(d => { d.pos = Math.min(1, Math.max(0, (d.el.getBoundingClientRect().top + scrollY - navH()) / max)); d.a.style.top = (d.pos * 100) + '%'; });
+  };
+  const update = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), prg = scrollY / max;
+    if (noTimeline) fillEl.style.setProperty('--p', prg.toFixed(4));
+    let cur = null;
+    dots.forEach(d => { const top = d.el.getBoundingClientRect().top; if (top <= innerHeight * .4) cur = d; d.a.classList.toggle('past', d.pos <= prg + .002); });
+    dots.forEach(d => d.a.classList.toggle('cur', d === cur));
+    const id = cur ? cur.id : null;
+    if (id !== curId) {
+      curId = id;
+      if (!first && cur) { cur.a.classList.add('show'); clearTimeout(cur.a._t); cur.a._t = setTimeout(() => cur.a.classList.remove('show'), 1300); }
+      first = false;
+    }
+  };
+  let rt = false;
+  addEventListener('scroll', () => { if (rt) return; rt = true; requestAnimationFrame(() => { rt = false; update(); }); }, { passive: true });
+  addEventListener('resize', () => { place(); update(); });
+  addEventListener('load', () => { place(); update(); });
+  addEventListener('hashchange', () => setTimeout(build, 80));
+  if ('ResizeObserver' in window) new ResizeObserver(() => { place(); update(); }).observe(document.body);
+  build();
 }
 </script>
 <script>
@@ -950,7 +1179,7 @@ if (/[?&]mig(&|=|$)/.test(location.search)) { try { localStorage.setItem('umami.
     } else since = Date.now();
   });
   /* Hvilke afsnit bliver læst (afsnittet krydser midten af skærmen) */
-  const names = { match: 'Rekruttér mig', om: 'Om mig', tilgang: 'Tilgang', cases: 'Cases', erfaring: 'Erfaring', kompetencer: 'Kompetencer', uddannelse: 'Uddannelse', projekter: 'Projekter', kontakt: 'Kontakt', 'a-rejse': 'Arbejdsform: fra behov til start', 'a-principper': 'Arbejdsform: principper', 'a-onboarding': 'Arbejdsform: onboarding', 'a-opfoelgning': 'Arbejdsform: opfølgning' };
+  const names = { match: 'Match med jobopslag', om: 'Om mig', tilgang: 'Tilgang', cases: 'Cases', erfaring: 'Erfaring', kompetencer: 'Kompetencer', uddannelse: 'Uddannelse', projekter: 'Projekter', kontakt: 'Kontakt', 'a-rejse': 'Arbejdsform: fra behov til start', 'a-principper': 'Arbejdsform: principper', 'a-onboarding': 'Arbejdsform: onboarding', 'a-opfoelgning': 'Arbejdsform: opfølgning' };
   const seen = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => {
     const id = e.target.id;
